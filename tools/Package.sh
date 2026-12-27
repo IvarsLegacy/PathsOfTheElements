@@ -13,6 +13,12 @@ cp "$P/data/Pfade.ini" "$OUT/SKSE/Plugins/"
 cp "$P/data/tree.json" "$OUT/SKSE/Plugins/Pfade/"
 mkdir -p "$OUT/SKSE/Plugins/Polyglot/Pfade" && cp "$P/data/Polyglot/"*.json "$OUT/SKSE/Plugins/Polyglot/Pfade/"   # translations for Polyglot (soft dependency)
 cp "$P/view/Pfade/index.html" "$OUT/PrismaUI/views/Pfade/"
+# MCM page (MCM Helper / MCM Replacer, optional): config, defaults, texts, the page script and its source (GPL)
+mkdir -p "$OUT/MCM/Config/Pfade" "$OUT/Interface/Translations" "$OUT/Scripts" "$OUT/Source/Scripts"
+cp "$P/data/MCM/Config/Pfade/config.json" "$P/data/MCM/Config/Pfade/settings.ini" "$OUT/MCM/Config/Pfade/"
+cp "$P/data/Interface/Translations/"Pfade_*.txt "$OUT/Interface/Translations/"
+cp "$P/build/scripts/PF_MCM.pex" "$OUT/Scripts/"
+cp "$P/papyrus/source/PF_MCM.psc" "$OUT/Source/Scripts/"
 [ -d "$P/view/Pfade/icons" ] && mkdir -p "$OUT/PrismaUI/views/Pfade/icons" && cp "$P/view/Pfade/icons/"*.png "$OUT/PrismaUI/views/Pfade/icons/" && rm -f "$OUT/PrismaUI/views/Pfade/icons/_contact_sheet.png"
 cp "$P/LICENSE.txt" "$P/README.txt" "$OUT/SKSE/Plugins/Pfade/"
 cp "$P/native/src/MagelightUI_LICENSE.txt" "$OUT/SKSE/Plugins/Pfade/"

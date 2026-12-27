@@ -1,0 +1,147 @@
+{
+  "modName": "Pfade",
+  "displayName": "$PF_Title",
+  "minMcmVersion": 9,
+  "cursorFillMode": "topToBottom",
+  "content": [
+    {
+      "text": "$PF_Balance",
+      "type": "header"
+    },
+    {
+      "id": "fDamageScale:Balance",
+      "text": "$PF_DamageScale",
+      "type": "slider",
+      "help": "$PF_DamageScale_Help",
+      "valueOptions": {
+        "min": 0.25,
+        "max": 3.0,
+        "step": 0.05,
+        "formatString": "{2}x",
+        "sourceType": "ModSettingFloat"
+      }
+    },
+    {
+      "text": "$PF_Cost",
+      "type": "header"
+    },
+    {
+      "id": "fGoldPerRing:Cost",
+      "text": "$PF_GoldPerRing",
+      "type": "slider",
+      "help": "$PF_GoldPerRing_Help",
+      "valueOptions": {
+        "min": 0,
+        "max": 500,
+        "step": 10,
+        "formatString": "{0}",
+        "sourceType": "ModSettingFloat"
+      }
+    },
+    {
+      "id": "fKeystoneGold:Cost",
+      "text": "$PF_KeystoneGold",
+      "type": "slider",
+      "help": "$PF_KeystoneGold_Help",
+      "valueOptions": {
+        "min": 0,
+        "max": 10000,
+        "step": 100,
+        "formatString": "{0}",
+        "sourceType": "ModSettingFloat"
+      }
+    },
+    {
+      "id": "fClassChangeGold:Cost",
+      "text": "$PF_ClassChangeGold",
+      "type": "slider",
+      "help": "$PF_ClassChangeGold_Help",
+      "valueOptions": {
+        "min": 0,
+        "max": 20000,
+        "step": 250,
+        "formatString": "{0}",
+        "sourceType": "ModSettingFloat"
+      }
+    },
+    {
+      "text": "$PF_Ailments",
+      "type": "header",
+      "position": 1
+    },
+    {
+      "id": "fBurnShare:Ailments",
+      "text": "$PF_BurnShare",
+      "type": "slider",
+      "help": "$PF_BurnShare_Help",
+      "valueOptions": {
+        "min": 0.05,
+        "max": 0.6,
+        "step": 0.01,
+        "formatString": "{2}",
+        "sourceType": "ModSettingFloat"
+      }
+    },
+    {
+      "id": "fChillMax:Ailments",
+      "text": "$PF_ChillMax",
+      "type": "slider",
+      "help": "$PF_ChillMax_Help",
+      "valueOptions": {
+        "min": 10,
+        "max": 80,
+        "step": 1,
+        "formatString": "{0} %",
+        "sourceType": "ModSettingFloat"
+      }
+    },
+    {
+      "id": "fFreezeFactor:Ailments",
+      "text": "$PF_FreezeFactor",
+      "type": "slider",
+      "help": "$PF_FreezeFactor_Help",
+      "valueOptions": {
+        "min": 50,
+        "max": 800,
+        "step": 10,
+        "formatString": "{0}",
+        "sourceType": "ModSettingFloat"
+      }
+    },
+    {
+      "id": "fShockMax:Ailments",
+      "text": "$PF_ShockMax",
+      "type": "slider",
+      "help": "$PF_ShockMax_Help",
+      "valueOptions": {
+        "min": 5,
+        "max": 50,
+        "step": 1,
+        "formatString": "{0} %",
+        "sourceType": "ModSettingFloat"
+      }
+    },
+    {
+      "text": "$PF_Restart",
+      "type": "header"
+    },
+    {
+      "id": "bVisuals:Restart",
+      "text": "$PF_Visuals",
+      "type": "toggle",
+      "help": "$PF_Visuals_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bHitHook:Restart",
+      "text": "$PF_HitHook",
+      "type": "toggle",
+      "help": "$PF_HitHook_Help",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    }
+  ]
+}

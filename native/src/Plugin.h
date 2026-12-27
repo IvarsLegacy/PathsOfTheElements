@@ -62,6 +62,7 @@ namespace PF
 	};
 	const Settings& Cfg();
 	void LoadSettings();
+	void ReloadMcmSettings(bool atStart);  // the MCM page's values (Data\MCM\...\Pfade.ini)
 
 	namespace Tree
 	{

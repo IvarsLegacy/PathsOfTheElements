@@ -51,7 +51,7 @@ namespace PF::Lang
 	{
 		g_tf = Polyglot::Get();
 		if (!g_tf) { spdlog::info("Polyglot not installed - texts stay English"); return; }
-		g_tf->Register(kMod, "Paths of the Elements", nullptr, OnLanguage, nullptr);
+		g_tf->Register(kMod, "Paths of the Elements", "MCM page", OnLanguage, nullptr);  // the MCM page uses SkyUI $ texts
 		spdlog::info("registered with Polyglot (language now {})", g_tf->GetLanguage(kMod));
 	}
 

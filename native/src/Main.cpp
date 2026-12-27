@@ -31,11 +31,22 @@ namespace
 
 	void OnGameReady()
 	{
+		ReloadMcmSettings(false);
 		Combat::Reset();
 		Tree::ApplyPerks();
 		GivePower();
 		Visuals::OnGameReady();
 	}
+
+	// the MCM page closed (PF_MCM.psc sends this ModEvent): read its values again
+	struct McmSink : RE::BSTEventSink<SKSE::ModCallbackEvent>
+	{
+		RE::BSEventNotifyControl ProcessEvent(const SKSE::ModCallbackEvent* e, RE::BSTEventSource<SKSE::ModCallbackEvent>*) override
+		{
+			if (e && e->eventName == "Pfade_SettingsChanged") ReloadMcmSettings(false);
+			return RE::BSEventNotifyControl::kContinue;
+		}
+	} g_mcm;
 
 	void OnMessage(SKSE::MessagingInterface::Message* m)
 	{
@@ -52,6 +63,7 @@ namespace
 			UI::Init();
 			UI::RegisterEvents();
 			Lang::OnDataLoaded();
+			if (auto src = SKSE::GetModCallbackEventSource()) src->AddEventSink(&g_mcm);
 			spdlog::info("Pfade ready (Soulcore {})", Tree::SoulcoreLoaded() ? "found" : "not installed");
 			break;
 		case SKSE::MessagingInterface::kPostLoadGame:

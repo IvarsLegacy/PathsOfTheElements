@@ -9,6 +9,7 @@
 !/tools/
 !/view/
 !/esp/
+!/papyrus/
 /esp/*
 !/esp/EspBuilder/
 bin/

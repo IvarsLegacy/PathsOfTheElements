@@ -38,6 +38,7 @@ Requirements
 - Skyrim SE 1.5.97 or AE 1.6.x (not VR, not the 1.7 beta), one download for both
 - SKSE64, Address Library for SKSE Plugins
 - Prisma UI or Magelight UI (one of the two)
+- Optional: MCM Helper (settings page), Polyglot (switch the language in game)
 
 Translations
 - German is included. With Polyglot - In-Game Translation Framework installed (optional), the tree window, messages
@@ -50,7 +51,11 @@ Uninstalling
 - Health, armour, resistances etc. from the tree stay on your character if you remove the mod mid-game.
   Change your class at a trainer first (or forget the passives), save, then remove the mod.
 
-Settings: SKSE\Plugins\Pfade.ini
+Settings
+- MCM page (with MCM Helper, also shown in MCM Replacer): damage bonuses of the tree, trainer prices, strength of
+  Burning, Chill, Freeze and Shock, weapon glow and conversion on/off. Changes count as soon as you close the page
+  (the last two after a restart). Without MCM: Data\MCM\Config\Pfade\settings.ini.
+- More details (UI host, ailment fine-tuning): SKSE\Plugins\Pfade.ini
 Log: Documents\My Games\Skyrim Special Edition\SKSE\Pfade.log
 
 License

@@ -171,7 +171,20 @@ for (int i = 0; i < trainers.Length; i++)
 }
 topic.Responses.Add(info);
 
+// ---------------------------------------------------------------- 0x860 MCM page (MCM Helper: Data\MCM\Config\Pfade\config.json). Optional:
+// without MCM Helper the script has no parent and does nothing. PF_MCM sends "Pfade_SettingsChanged" when the page closes.
+var mcmQ = new Quest(K(0x860), SkyrimRelease.SkyrimSE) { EditorID = "PF_MCMQuest", Priority = 0, Flags = Quest.Flag.StartGameEnabled, Type = Quest.TypeEnum.None };
+mcmQ.Aliases.Add(new QuestAlias { ID = 0, Name = "PlayerAlias", ForcedReference = new FormLinkNullable<IPlacedGetter>(S(0x000014)), Flags = QuestAlias.Flag.AllowReserved });
+mcmQ.VirtualMachineAdapter = new QuestAdapter
+{
+    Scripts = { new ScriptEntry { Name = "PF_MCM" } },
+    Aliases = { new QuestFragmentAlias { Property = new ScriptObjectProperty { Object = mcmQ.ToLink<ISkyrimMajorRecordGetter>(), Alias = 0 }, Scripts = { new ScriptEntry { Name = "SKI_PlayerLoadGameAlias" } } } },
+};
+mod.Quests.Add(mcmQ);
+
 // ---------------------------------------------------------------- write
+// header 1.70, not Mutagen's default 1.71: Skyrim 1.5.97 and 1.6 before 1.6.1130 skip 1.71 plugins without Backported ESL Support
+mod.ModHeader.Stats.Version = 1.7f;
 var outPath = Path.Combine(outDir, "Pfade.esp");
 mod.WriteToBinary(outPath, new Mutagen.Bethesda.Plugins.Binary.Parameters.BinaryWriteParameters { MastersListOrdering = new Mutagen.Bethesda.Plugins.Binary.Parameters.MastersListOrderingByLoadOrder(new[] { sk }) });
 report.Add($"records: {mod.EnumerateMajorRecords().Count()}");
