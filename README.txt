@@ -22,7 +22,7 @@ Controls in the tree
 
 Visuals
 - With a conversion the weapon glows in its element, the bow sparks when drawn and the arrow flies with a trail.
-  [Visuals] Enable=0 in Pfade.ini switches this off.
+  "Weapon glow and arrow trails" on the MCM page (or bVisuals = 0 in Data\MCM\Config\Pfade\settings.ini) switches this off.
 
 What the tree does
 - About 190 passives: four class starts with up to six exits each, clusters with notables, four keystones.
