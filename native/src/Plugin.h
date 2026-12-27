@@ -137,5 +137,21 @@ namespace PF
 		void Open(const std::string& trainerId);   // "" = only look
 		bool IsOpen();
 		void RegisterEvents();                     // power cast, trainer dialogue end
+		void OnLanguage();                         // Polyglot changed the language: send the table, redraw
+	}
+
+	// Lang.cpp - Polyglot (soft dependency): T() = translation or the English text itself
+	namespace Lang
+	{
+		void OnPostLoad();
+		void OnDataLoaded();
+		const char* T(const char* english);
+		std::string Table();                       // JSON table of the language in effect, "{}" without Polyglot
+	}
+	// a message for the tree page: English template with {0}, {1} ... and its values, joined by \x1f (the page translates)
+	inline std::string Msg(std::string tpl, std::initializer_list<std::string> args)
+	{
+		for (auto& a : args) { tpl += '\x1f'; tpl += a; }
+		return tpl;
 	}
 }

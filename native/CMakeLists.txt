@@ -13,7 +13,7 @@ set(SDK "${COMMONLIB_SDK}")
 set(PREBUILT "${COMMONLIB_PREBUILT}")
 set(VCPKG_INC "${PREBUILT}/vcpkg_installed/x64-windows-static/include")
 
-add_library(Pfade SHARED src/Main.cpp src/Tree.cpp src/Combat.cpp src/UI.cpp src/Settings.cpp src/Visuals.cpp)
+add_library(Pfade SHARED src/Main.cpp src/Tree.cpp src/Combat.cpp src/UI.cpp src/Settings.cpp src/Visuals.cpp src/Lang.cpp)
 target_include_directories(Pfade PRIVATE src "${SDK}/include" "${SDK}/extern/openvr/headers" "${VCPKG_INC}" "${VCPKG_INC}/directxtk")
 target_compile_definitions(Pfade PRIVATE ENABLE_SKYRIM_SE=1 ENABLE_SKYRIM_AE=1 ENABLE_SKYRIM_VR=1 HAS_SKYRIM_MULTI_TARGETING=1 SKSE_SUPPORT_PATCH_SAFETY=1 SPDLOG_COMPILED_LIB SPDLOG_FMT_EXTERNAL WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE)
 target_link_libraries(Pfade PRIVATE

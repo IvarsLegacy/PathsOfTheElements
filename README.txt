@@ -39,6 +39,13 @@ Requirements
 - SKSE64, Address Library for SKSE Plugins
 - Prisma UI or Magelight UI (one of the two)
 
+Translations
+- German is included. With Polyglot - In-Game Translation Framework installed (optional), the tree window, messages
+  and the names of the effects and the power switch language live (F1 > Polyglot, or Automatic = your game language).
+  Without Polyglot everything stays English. The trainer's spoken answer stays English.
+- Translators: SKSE\Plugins\Polyglot\Pfade\<LANGUAGE>.json, a flat object {"English text": "translation"}.
+  GERMAN.json shows every text. Keep {0}, {1} as they are.
+
 Uninstalling
 - Health, armour, resistances etc. from the tree stay on your character if you remove the mod mid-game.
   Change your class at a trainer first (or forget the passives), save, then remove the mod.
@@ -58,7 +65,7 @@ You should have received a copy of the GNU General Public License along with thi
 download SKSE\Plugins\Pfade\LICENSE.txt). If not, see https://www.gnu.org/licenses/gpl-3.0.html
 
 Pfade.dll is built with CommonLibSSE-NG (GPL-3.0), https://github.com/alandtse/CommonLibSSE-NG
-It contains the Magelight UI API header by Severause (MIT License, SKSE\Plugins\Pfade\MagelightUI_LICENSE.txt)
-and the Prisma UI API header.
+It contains the Magelight UI API header by Severause (MIT License, SKSE\Plugins\Pfade\MagelightUI_LICENSE.txt),
+the Prisma UI API header and the Polyglot API header (MIT License).
 Complete source code: https://github.com/IvarsLegacy/PathsOfTheElements
 Third-party mods and frameworks keep their own licenses and terms.

@@ -31,7 +31,7 @@ def state(mode, learned, trainer, cls='ranger', points=5, earned=14):
     for n in d['nodes']:
         t = TN.get(n['trainer'], {})
         can = mode == 'trainer' and n['id'] not in learned and n['trainer'] == trainer and n['type'] != 'start' and any(l in learned for l in n['links'])
-        why = '' if can else (f"{t.get('name', '')} ({t.get('place', '')}) teaches this." if n['trainer'] != trainer else 'Not connected to your tree.')
+        why = '' if can else (f"{{0}} ({{1}}) teaches this.\x1f{t.get('name', '')}\x1f{t.get('place', '')}" if n['trainer'] != trainer else 'Not connected to your tree.')
         nodes.append(dict(id=n['id'], name=n['name'], type=n['type'], x=n['x'], y=n['y'], links=n['links'], desc=n['desc'], trainer=n['trainer'],
                           trainerName=t.get('name', ''), place=t.get('place', ''), learned=n['id'] in learned,
                           cost=100 if n['type'] == 'notable' else 2000 if n['type'] == 'keystone' else 50, minLevel=n.get('minLevel', 0),
@@ -59,3 +59,6 @@ for a, b in [('start_ranger', 'bow_conv_frost'), ('start_ranger', 'bow_eagle'), 
 page('Baum-Uebersicht', state('view', L, 'faendal', points=29 - len(L) + 1, earned=29),
      'V.z=0.235;SEL="frost_hand";draw();side();var t=$("tree");V.x=t.clientWidth/2-1800*V.z;V.y=t.clientHeight/2-1800*V.z+10;applyView(false);')
 print('learned in overview:', len(L))
+# 3) the same as 1) in German (Polyglot table data/Polyglot/GERMAN.json)
+de = (P / 'data' / 'Polyglot' / 'GERMAN.json').read_text(encoding='utf-8')
+page('Baum-Vorschau-DE', state('trainer', {'start_ranger'}, 'faendal', points=6, earned=6), 'setLang(' + de + ');SEL="p001";draw();side();')

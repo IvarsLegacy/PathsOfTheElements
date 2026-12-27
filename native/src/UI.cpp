@@ -87,7 +87,7 @@ namespace PF::UI
 				auto t = Tree::FindTrainer(n.trainer);
 				const bool learned = Tree::Learned(n.id);
 				json o = { { "id", n.id }, { "name", n.name }, { "type", n.type }, { "x", n.x }, { "y", n.y }, { "links", n.links }, { "desc", n.desc },
-					{ "trainer", n.trainer }, { "trainerName", t ? (Tree::TrainerDead(t->id) ? t->name + " (dead)" : t->name) : "" }, { "place", t ? t->place : "" }, { "learned", learned },
+					{ "trainer", n.trainer }, { "trainerName", t ? t->name : "" }, { "trainerDead", t && Tree::TrainerDead(t->id) }, { "place", t ? t->place : "" }, { "learned", learned },
 					{ "cost", Tree::GoldCost(n) }, { "minLevel", n.minLevel }, { "requires", n.needs }, { "icon", n.icon }, { "elem", n.elem } };
 				if (tr) {
 					const auto why = learned ? std::string() : Tree::LearnError(n.id, tr->id);
@@ -295,17 +295,23 @@ namespace PF::UI
 
 	void Open(const std::string& trainerId)
 	{
-		if (!prisma && !ml) { Notify("Paths: the tree needs Prisma UI or Magelight UI."); return; }
-		if (prisma && !ready) { Notify("Paths: the tree is still loading."); return; }
+		if (!prisma && !ml) { Notify(Lang::T("Paths: the tree needs Prisma UI or Magelight UI.")); return; }
+		if (prisma && !ready) { Notify(Lang::T("Paths: the tree is still loading.")); return; }
 		{
 			std::scoped_lock l(Lock());
 			g_trainer = trainerId;
 			g_message.clear();
 		}
 		open = true;
-		const std::string js = "render(" + Build() + ");";
+		const std::string js = "setLang(" + Lang::Table() + ");render(" + Build() + ");";
 		SKSE::GetTaskInterface()->AddUITask([js] { UiShowFocus(js); });
 		spdlog::info("tree opened ({})", trainerId.empty() ? "look" : trainerId);
 	}
 	bool IsOpen() { return open; }
+	void OnLanguage()
+	{
+		if (!open) return;  // the next Open sends the table anyway
+		const std::string js = "setLang(" + Lang::Table() + ");";
+		SKSE::GetTaskInterface()->AddUITask([js] { if (open) UiInvoke(js); });
+	}
 }

@@ -295,15 +295,15 @@ namespace PF::Tree
 		if (g_learned.contains(id)) return "Already learned.";
 		if (!CanTeach(*n, trainer)) {
 			auto t = FindTrainer(n->trainer);
-			if (t && TrainerDead(t->id)) return t->name + " is dead. A living trainer of your class teaches this now.";
-			return t ? t->name + " (" + t->place + ") teaches this." : "Nobody teaches this.";
+			if (t && TrainerDead(t->id)) return Msg("{0} is dead. A living trainer of your class teaches this now.", { t->name });
+			return t ? Msg("{0} ({1}) teaches this.", { t->name, t->place }) : "Nobody teaches this.";
 		}
 		if (n->type == "start") return "Starting points come with the class.";
 		if (!CanReach(id)) return "Not connected to your tree.";
 		if (!n->needs.empty() && n->needs == "soulcore" && !SoulcoreLoaded()) return "Needs Marvellite Soulcore.";
-		if (n->minLevel > 0 && PC() && PC()->GetLevel() < n->minLevel) return "Requires level " + std::to_string(n->minLevel) + ".";
+		if (n->minLevel > 0 && PC() && PC()->GetLevel() < n->minLevel) return Msg("Requires level {0}.", { std::to_string(n->minLevel) });
 		if (FreePoints() <= 0) return "No free path points.";
-		if (PlayerGold() < GoldCost(*n)) return "Not enough gold (" + std::to_string(GoldCost(*n)) + ").";
+		if (PlayerGold() < GoldCost(*n)) return Msg("Not enough gold ({0}).", { std::to_string(GoldCost(*n)) });
 		return "";
 	}
 
@@ -328,11 +328,11 @@ namespace PF::Tree
 		if (n->type == "start") return "You only lose the starting point by changing class.";
 		if (!CanTeach(*n, trainer)) {
 			auto t = FindTrainer(n->trainer);
-			return t ? "Only " + t->name + " can make you forget this." : "Nobody here can do that.";
+			return t ? Msg("Only {0} can make you forget this.", { t->name }) : "Nobody here can do that.";
 		}
 		if (!StaysConnected(id)) return "Other nodes depend on it. Forget the outer ones first.";
 		const int cost = GoldCost(*n) / 2;
-		if (!TakeGold(cost)) return "Not enough gold (" + std::to_string(cost) + ").";
+		if (!TakeGold(cost)) return Msg("Not enough gold ({0}).", { std::to_string(cost) });
 		g_learned.erase(id);
 		g_statsDirty = true;
 		ApplyPerks();
@@ -346,11 +346,11 @@ namespace PF::Tree
 		auto c = FindClass(cls);
 		auto t = FindTrainer(trainer);
 		if (!c || !t) return "Unknown.";
-		if (std::find(t->classes.begin(), t->classes.end(), cls) == t->classes.end()) return t->name + " does not teach this class.";
+		if (std::find(t->classes.begin(), t->classes.end(), cls) == t->classes.end()) return Msg("{0} does not teach this class.", { t->name });
 		if (g_class == cls) return "That is already your class.";
 		if (!g_class.empty()) {
 			const int cost = static_cast<int>(Cfg().classChangeGold);
-			if (!TakeGold(cost)) return "Changing class costs " + std::to_string(cost) + " gold.";
+			if (!TakeGold(cost)) return Msg("Changing class costs {0} gold.", { std::to_string(cost) });
 		}
 		g_class = cls;
 		g_learned.clear();

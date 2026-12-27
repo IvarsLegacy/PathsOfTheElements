@@ -41,6 +41,9 @@ namespace
 	{
 		if (!m) return;
 		switch (m->type) {
+		case SKSE::MessagingInterface::kPostLoad:
+			Lang::OnPostLoad();
+			break;
 		case SKSE::MessagingInterface::kDataLoaded:
 			if (!PluginLoaded(kEsp)) { spdlog::error("Pfade.esp is not active - Pfade stays off"); return; }
 			Tree::LoadData();
@@ -48,6 +51,7 @@ namespace
 			Visuals::Init();
 			UI::Init();
 			UI::RegisterEvents();
+			Lang::OnDataLoaded();
 			spdlog::info("Pfade ready (Soulcore {})", Tree::SoulcoreLoaded() ? "found" : "not installed");
 			break;
 		case SKSE::MessagingInterface::kPostLoadGame:

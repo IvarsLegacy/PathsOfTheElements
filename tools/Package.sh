@@ -11,6 +11,7 @@ python -I "$P/tools/make_seq.py" "$OUT"   # SEQ\Pfade.seq: without it the traine
 cp "${PFADE_DLL:-$TEMP/PfadeDll-build/Pfade.dll}" "$OUT/SKSE/Plugins/"
 cp "$P/data/Pfade.ini" "$OUT/SKSE/Plugins/"
 cp "$P/data/tree.json" "$OUT/SKSE/Plugins/Pfade/"
+mkdir -p "$OUT/SKSE/Plugins/Polyglot/Pfade" && cp "$P/data/Polyglot/"*.json "$OUT/SKSE/Plugins/Polyglot/Pfade/"   # translations for Polyglot (soft dependency)
 cp "$P/view/Pfade/index.html" "$OUT/PrismaUI/views/Pfade/"
 [ -d "$P/view/Pfade/icons" ] && mkdir -p "$OUT/PrismaUI/views/Pfade/icons" && cp "$P/view/Pfade/icons/"*.png "$OUT/PrismaUI/views/Pfade/icons/" && rm -f "$OUT/PrismaUI/views/Pfade/icons/_contact_sheet.png"
 cp "$P/LICENSE.txt" "$P/README.txt" "$OUT/SKSE/Plugins/Pfade/"

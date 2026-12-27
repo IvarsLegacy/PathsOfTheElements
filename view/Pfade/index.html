@@ -90,23 +90,23 @@ footer b { color:#e9e1cf; font-weight:normal; }
 <div id="wrap"><div id="panel">
   <header>
     <div id="title">Paths of the Elements</div>
-    <div class="hv">Class <b id="hCls">–</b></div>
-    <div class="hv">Path points <b id="hPts">0</b></div>
-    <div class="hv">Gold <b id="hGold">0</b></div>
+    <div class="hv"><span id="lCls">Class</span> <b id="hCls">–</b></div>
+    <div class="hv"><span id="lPts">Path points</span> <b id="hPts">0</b></div>
+    <div class="hv"><span id="lGold">Gold</span> <b id="hGold">0</b></div>
     <div class="hv" id="hTrainer"></div>
     <div class="grow"></div>
     <div class="hbtn" id="btnClose">&#10005;</div>
   </header>
   <main>
     <div id="tree"><div id="world"><svg id="lines" width="3600" height="3600" viewBox="0 0 3600 3600"></svg><div id="nodes"></div></div>
-      <div class="legend"><i style="background:#ff8a3d"></i>Fire &nbsp; <i style="background:#7cc8ff"></i>Frost &nbsp; <i style="background:#c49bff"></i>Shock &nbsp; <i style="background:#e8d6a8"></i>Weapon &nbsp; <i style="background:#9fd48a"></i>Defence</div>
+      <div class="legend" id="legend"></div>
       <div id="zoom"></div></div>
     <aside id="detail"></aside>
   </main>
   <footer id="footer"></footer>
 </div></div>
 <script>
-/* C++ -> JS: render(state), padInput("up"|"down"|"left"|"right"|"a"|"b")  (Escape under Prisma UI arrives as padInput("b"))
+/* C++ -> JS: setLang(table), render(state), padInput("up"|"down"|"left"|"right"|"a"|"b")  (Escape under Prisma UI arrives as padInput("b"))
  * JS -> C++: pfSend("back" | "learn:<id>" | "unlearn:<id>" | "class:<id>"), pageLog(text) */
 var S = null, SEL = null, BY = {}, POS = {};
 var V = { x: 0, y: 0, z: 0.42, drag: null, moved: false };
@@ -115,6 +115,19 @@ function $(id) { return document.getElementById(id); }
 function send(c) { try { window.pfSend(c); } catch (e) {} }
 function log(m) { try { window.pageLog(String(m)); } catch (e) {} }
 function back() { send('back'); }
+// translation (Polyglot, file SKSE\Plugins\Polyglot\Pfade\<LANG>.json): the DLL sends the table with setLang(); key = the English text
+var LANG = {};
+function T(s) { return (s && LANG.hasOwnProperty(s)) ? LANG[s] : s; }
+function TF(tpl) { var a = arguments; return T(tpl).replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1] != null ? a[+i + 1] : m; }); }
+// a message of the DLL: "template\u001farg0\u001farg1" - the template is translated, the args (names, numbers) are put in
+function M(msg) { if (!msg) return ''; var p = String(msg).split('\u001f'); return T(p[0]).replace(/\{(\d)\}/g, function (m, i) { var v = p[+i + 1]; return v != null ? T(v) : m; }); }
+function setLang(t) { LANG = t || {}; if (S) render(S); }
+function staticTexts() {
+  $('title').textContent = T('Paths of the Elements'); $('lCls').textContent = T('Class'); $('lPts').textContent = T('Path points'); $('lGold').textContent = T('Gold');
+  var L = [['#ff8a3d', 'Fire'], ['#7cc8ff', 'Frost'], ['#c49bff', 'Shock'], ['#e8d6a8', 'Weapon'], ['#9fd48a', 'Defence']], h = '';
+  for (var i = 0; i < L.length; i++) h += (i ? ' &nbsp; ' : '') + '<i style="background:' + L[i][0] + '"></i>' + esc(T(L[i][1]));
+  $('legend').innerHTML = h;
+}
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
 // ---------------------------------------------------------------- icons (own vector drawings, 64x64, colour = currentColor)
@@ -207,10 +220,11 @@ function render(state) {
   for (i = 0; i < S.nodes.length; i++) { var n = S.nodes[i]; BY[n.id] = n; POS[n.id] = { x: C + n.x * SCALE, y: C + n.y * SCALE }; }
   $('wrap').className = 'open';
   var cls = findClass(S.cls);
-  $('hCls').textContent = cls ? cls.name : 'none';
-  $('hPts').textContent = S.points + ' free / ' + S.earned;
+  staticTexts();
+  $('hCls').textContent = cls ? T(cls.name) : T('none');
+  $('hPts').textContent = TF('{0} free / {1}', S.points, S.earned);
   $('hGold').textContent = S.gold;
-  $('hTrainer').innerHTML = S.mode === 'trainer' ? 'Trainer <b>' + esc(S.trainer.name) + '</b>, ' + esc(S.trainer.place) : 'Viewing only: you learn at a trainer';
+  $('hTrainer').innerHTML = S.mode === 'trainer' ? esc(T('Trainer')) + ' <b>' + esc(T(S.trainer.name)) + '</b>, ' + esc(T(S.trainer.place)) : esc(T('Viewing only: you learn at a trainer'));
   if (!SEL || !BY[SEL]) {
     var pick = null;
     if (cls) for (i = 0; i < S.nodes.length && !pick; i++) if (S.nodes[i].canLearn) pick = S.nodes[i].id;
@@ -250,7 +264,7 @@ function draw() {
     h += '<div class="' + cl + '" data-id="' + esc(n2.id) + '" style="left:' + p.x + 'px;top:' + p.y + 'px">' + svgIcon(n2) + '</div>';
     if (n2.type !== 'small' || n2.id === SEL) {
       var r = n2.type === 'start' ? 75 : n2.type === 'keystone' ? 62 : n2.type === 'notable' ? 48 : 32;
-      h += '<div class="lab ' + (n2.type === 'start' ? 'start' : n2.type === 'small' ? '' : 'big') + (n2.learned ? ' on' : '') + '" style="left:' + p.x + 'px;top:' + (p.y + r + 14) + 'px">' + esc(n2.name) + '</div>';
+      h += '<div class="lab ' + (n2.type === 'start' ? 'start' : n2.type === 'small' ? '' : 'big') + (n2.learned ? ' on' : '') + '" style="left:' + p.x + 'px;top:' + (p.y + r + 14) + 'px">' + esc(T(n2.name)) + '</div>';
     }
   }
   $('nodes').innerHTML = h;
@@ -266,38 +280,40 @@ function onNodeClick() {
 }
 
 function side() {
-  var n = BY[SEL], d = '<div class="msg">' + esc(S.message) + '</div>', i;
+  var n = BY[SEL], d = '<div class="msg">' + esc(M(S.message)) + '</div>', i;
   if (S.mode === 'trainer' && S.trainer.classes.length) {
-    if (!S.cls) d += '<div class="desc">You follow no path yet. Choose a class to begin.</div>';
+    if (!S.cls) d += '<div class="desc">' + esc(T('You follow no path yet. Choose a class to begin.')) + '</div>';
     for (i = 0; i < S.trainer.classes.length; i++) {
       var c = findClass(S.trainer.classes[i]); if (!c) continue;
       var has = S.cls === c.id;
-      d += '<div class="cls"><h3>' + esc(c.name) + '</h3><p>' + esc(c.desc) + '</p>' +
-        (has ? '<div class="act dis">Your class</div>' : '<div class="act" data-cmd="class:' + esc(c.id) + '">' + (S.cls ? 'Change (everything is lost, ' + (S.classCost || 0) + ' gold)' : 'Choose this path') + '</div>') + '</div>';
+      d += '<div class="cls"><h3>' + esc(T(c.name)) + '</h3><p>' + esc(T(c.desc)) + '</p>' +
+        (has ? '<div class="act dis">' + esc(T('Your class')) + '</div>' : '<div class="act" data-cmd="class:' + esc(c.id) + '">' + esc(S.cls ? TF('Change (everything is lost, {0} gold)', S.classCost || 0) : T('Choose this path')) + '</div>') + '</div>';
     }
   }
   if (n) {
     var e = elemOf(n);
-    d += '<h2>' + esc(n.name) + '</h2><div class="sub">' + (KIND[n.type] || '') + '</div>';
-    d += '<span class="tag" style="background:' + ECOL[e] + '33;color:' + ECOL[e] + '">' + ENAME[e] + '</span>';
-    d += '<div class="desc" style="margin-top:1.2vh">' + esc(n.desc) + '</div>';
-    d += '<div class="kv"><span>Trainer</span><span>' + esc(n.trainerName || '–') + (n.place ? ', ' + esc(n.place) : '') + '</span></div>';
-    if (n.type !== 'start') d += '<div class="kv"><span>Cost</span><span>1 path point, ' + n.cost + ' gold</span></div>';
-    if (n.minLevel) d += '<div class="kv"><span>Requires level</span><span>' + n.minLevel + '</span></div>';
-    if (n.requires === 'soulcore') d += '<div class="kv"><span>Requires</span><span class="' + (S.soulcore ? 'ok' : 'bad') + '">Marvellite Soulcore</span></div>';
-    d += '<div class="kv"><span>Status</span><span class="' + (n.learned ? 'ok' : n.canLearn ? '' : 'bad') + '">' + (n.learned ? 'learned' : n.canLearn ? 'can be learned' : esc(n.why || 'locked')) + '</span></div>';
+    d += '<h2>' + esc(T(n.name)) + '</h2><div class="sub">' + esc(T(KIND[n.type] || '')) + '</div>';
+    d += '<span class="tag" style="background:' + ECOL[e] + '33;color:' + ECOL[e] + '">' + esc(T(ENAME[e])) + '</span>';
+    d += '<div class="desc" style="margin-top:1.2vh">' + esc(T(n.desc)) + '</div>';
+    var tn = n.trainerName ? T(n.trainerName) + (n.trainerDead ? ' ' + T('(dead)') : '') : '–';
+    d += '<div class="kv"><span>' + esc(T('Trainer')) + '</span><span>' + esc(tn) + (n.place ? ', ' + esc(T(n.place)) : '') + '</span></div>';
+    if (n.type !== 'start') d += '<div class="kv"><span>' + esc(T('Cost')) + '</span><span>' + esc(TF('1 path point, {0} gold', n.cost)) + '</span></div>';
+    if (n.minLevel) d += '<div class="kv"><span>' + esc(T('Requires level')) + '</span><span>' + n.minLevel + '</span></div>';
+    if (n.requires === 'soulcore') d += '<div class="kv"><span>' + esc(T('Requires')) + '</span><span class="' + (S.soulcore ? 'ok' : 'bad') + '">Marvellite Soulcore</span></div>';
+    d += '<div class="kv"><span>' + esc(T('Status')) + '</span><span class="' + (n.learned ? 'ok' : n.canLearn ? '' : 'bad') + '">' + esc(n.learned ? T('learned') : n.canLearn ? T('can be learned') : (n.why ? M(n.why) : T('locked'))) + '</span></div>';
     if (S.mode === 'trainer') {
-      if (n.learned && n.canUnlearn) d += '<div class="act" data-cmd="unlearn:' + esc(n.id) + '">Forget (' + Math.floor(n.cost / 2) + ' gold)</div>';
-      else if (n.learned) d += '<div class="act dis">Learned</div>';
-      else d += '<div class="act' + (n.canLearn ? '' : ' dis') + '" data-cmd="' + (n.canLearn ? 'learn:' + esc(n.id) : '') + '">Learn</div>';
-    } else d += '<div class="act dis">' + (n.learned ? 'Learned' : 'Learn only at a trainer') + '</div>';
+      if (n.learned && n.canUnlearn) d += '<div class="act" data-cmd="unlearn:' + esc(n.id) + '">' + esc(TF('Forget ({0} gold)', Math.floor(n.cost / 2))) + '</div>';
+      else if (n.learned) d += '<div class="act dis">' + esc(T('Learned')) + '</div>';
+      else d += '<div class="act' + (n.canLearn ? '' : ' dis') + '" data-cmd="' + (n.canLearn ? 'learn:' + esc(n.id) : '') + '">' + esc(T('Learn')) + '</div>';
+    } else d += '<div class="act dis">' + esc(n.learned ? T('Learned') : T('Learn only at a trainer')) + '</div>';
   }
   $('detail').innerHTML = d;
   var bs = document.querySelectorAll('.act');
   for (i = 0; i < bs.length; i++) bs[i].onclick = function () { var cmd = this.getAttribute('data-cmd'); if (cmd) send(cmd); };
-  $('footer').innerHTML = '<span><b>Drag</b> move map</span><span><b>Wheel</b> zoom</span><span><b>Click</b> select, click again to learn</span>' +
-    '<span><b>Arrows / D-pad / stick</b> move</span><span><b>Enter / A</b> learn</span>' +
-    (S.mode === 'trainer' ? '<span><b>F / X</b> forget</span><span><b>C / Y</b> class</span>' : '') + '<span><b>Esc / B</b> close</span>';
+  function k(key, what) { return '<span><b>' + esc(T(key)) + '</b> ' + esc(T(what)) + '</span>'; }
+  $('footer').innerHTML = k('Drag', 'move map') + k('Wheel', 'zoom') + k('Click', 'select, click again to learn') +
+    k('Arrows / D-pad / stick', 'move') + k('Enter / A', 'learn') +
+    (S.mode === 'trainer' ? k('F / X', 'forget') + k('C / Y', 'class') : '') + k('Esc / B', 'close');
 }
 
 // ---------------------------------------------------------------- pan / zoom
@@ -371,7 +387,7 @@ function classKey() {
   if (!S.cls || (CONFIRM && CONFIRM.id === want && Date.now() - CONFIRM.at < 4000)) { CONFIRM = null; send('class:' + want); return; }
   CONFIRM = { id: want, at: Date.now() };
   var c = findClass(want);
-  S.message = 'Change to ' + (c ? c.name : want) + '? Everything learned is lost and it costs ' + (S.classCost || 0) + ' gold. Press again to confirm.';
+  S.message = 'Change to {0}? Everything learned is lost and it costs {1} gold. Press again to confirm.\u001f' + (c ? c.name : want) + '\u001f' + (S.classCost || 0);
   side();
 }
 function padInput(a) {
@@ -396,7 +412,7 @@ document.addEventListener('keydown', function (e) {
   else if (k === 'f') forget();
   else if (k === 'c') classKey();
 });
-window.render = render; window.padInput = padInput;
+window.render = render; window.padInput = padInput; window.setLang = setLang;
 log('tree page loaded');
 </script>
 </body>
