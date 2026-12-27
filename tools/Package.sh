@@ -1,0 +1,19 @@
+#!/bin/sh
+# Builds the installable mod folder build/Pfade and build/Pfade-<version>.zip from the built parts.
+# Run after Build.ps1 (DLL) and the EspBuilder (Pfade.esp). Never builds into the Vortex download folder.
+set -e
+P="$(cd "$(dirname "$0")/.." && pwd)"
+V=1.0.0
+OUT="$P/build/Pfade"
+rm -rf "$OUT"; mkdir -p "$OUT/SKSE/Plugins/Pfade" "$OUT/PrismaUI/views/Pfade"
+cp "$P/build/esp/Pfade.esp" "$OUT/"
+python -I "$P/tools/make_seq.py" "$OUT"   # SEQ\Pfade.seq: without it the trainer dialogue of the start-game quest never loads
+cp "${PFADE_DLL:-$TEMP/PfadeDll-build/Pfade.dll}" "$OUT/SKSE/Plugins/"
+cp "$P/data/Pfade.ini" "$OUT/SKSE/Plugins/"
+cp "$P/data/tree.json" "$OUT/SKSE/Plugins/Pfade/"
+cp "$P/view/Pfade/index.html" "$OUT/PrismaUI/views/Pfade/"
+[ -d "$P/view/Pfade/icons" ] && mkdir -p "$OUT/PrismaUI/views/Pfade/icons" && cp "$P/view/Pfade/icons/"*.png "$OUT/PrismaUI/views/Pfade/icons/" && rm -f "$OUT/PrismaUI/views/Pfade/icons/_contact_sheet.png"
+cp "$P/LICENSE.txt" "$P/README.txt" "$OUT/SKSE/Plugins/Pfade/"
+cp "$P/native/src/MagelightUI_LICENSE.txt" "$OUT/SKSE/Plugins/Pfade/"
+cd "$P/build" && rm -f "Pfade-$V.zip" && powershell -NoProfile -Command "Compress-Archive -Path 'Pfade\\*' -DestinationPath 'Pfade-$V.zip'"
+echo "packaged: $P/build/Pfade-$V.zip"

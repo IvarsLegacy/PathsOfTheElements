@@ -1,0 +1,21 @@
+# Paths of the Elements source repository (GPL-3.0-or-later). Whitelist: only our own source goes in.
+/*
+!/.gitignore
+!/LICENSE.txt
+!/README.txt
+!/README.md
+!/native/
+!/data/
+!/tools/
+!/view/
+!/esp/
+/esp/*
+!/esp/EspBuilder/
+bin/
+obj/
+__pycache__/
+/tools/vortex_install.py
+/tools/preview/*.html
+/tools/preview/*.png
+/view/Pfade/icons/_contact_sheet.png
+/view/Pfade/icons/_BERICHT.md
