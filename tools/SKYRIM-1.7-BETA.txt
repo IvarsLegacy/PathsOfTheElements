@@ -1,0 +1,26 @@
+Paths of the Elements 1.0.0 - beta for Skyrim 1.7
+==================================================
+
+This is Pfade.dll built for Skyrim 1.7.x (1.7.104). Use this file ONLY if your game version is 1.7 or newer.
+For Skyrim SE 1.5.97 and AE 1.6.x take the main file; this DLL switches itself off there.
+
+What you need
+- SKSE64 for your game version (2.3.1 for 1.7.104)
+- Address Library for SKSE Plugins, the file for your game version (version 13 of the mod for 1.7.104)
+- Prisma UI or Magelight UI, in a version that runs on Skyrim 1.7
+
+How to install
+Install this file instead of the main file. It holds everything of the main file, only Pfade.dll differs.
+
+Please note
+This is an untested beta. I could not test it in a running game of version 1.7. It is built from the same
+source as the main DLL with alandtse's CommonLibSSE-NG. Before the hit hook is written, the DLL checks the game
+code at that spot; if it does not match, conversion and weapon bonuses stay off and the rest keeps working.
+Make a save before you try it.
+
+If something does not work, please tell me in the Posts tab
+- your game version, and the versions of SKSE and Address Library
+- the file Documents\My Games\Skyrim Special Edition\SKSE\Pfade.log
+- a crash log, if the game crashed
+
+License: GNU General Public License, version 3 or later. Source: https://github.com/IvarsLegacy/PathsOfTheElements

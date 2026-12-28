@@ -99,6 +99,7 @@ namespace
 }
 
 using namespace std::literals;
+#ifndef PFADE_BUILD17  // the 1.7 build: the library writes the plugin info itself (xmake rule)
 SKSEPluginInfo(
 	.Version = { 1, 0, 0, 0 },
 	.Name = "Pfade"sv,
@@ -107,16 +108,24 @@ SKSEPluginInfo(
 	.StructCompatibility = SKSE::StructCompatibility::Independent,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary
 )
+#endif
 
 extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface* skse)
 {
 	if (skse->IsEditor() || REL::Module::IsVR()) return false;
 	SKSE::Init(skse);
 	SetupLog();
+#ifdef PFADE_BUILD17
+	if (REL::Module::get().version() < REL::Version(1, 7, 0, 0)) {
+		spdlog::error("this Pfade.dll is the beta for Skyrim 1.7, the game is {} - use the DLL of the main file", REL::Module::get().version().string());
+		return false;
+	}
+#else
 	if (REL::Module::get().version() >= REL::Version(1, 7, 0, 0)) {
 		spdlog::error("Pfade 1.0 is built for Skyrim 1.5.97 and 1.6.x, the game is {} - Pfade stays off", REL::Module::get().version().string());
 		return false;
 	}
+#endif
 	LoadSettings();
 	Combat::Install();
 	auto serial = SKSE::GetSerializationInterface();
