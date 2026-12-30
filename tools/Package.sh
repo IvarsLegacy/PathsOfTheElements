@@ -3,13 +3,16 @@
 # Run after Build.ps1 (DLL) and the EspBuilder (Pfade.esp). Never builds into the Vortex download folder.
 set -e
 P="$(cd "$(dirname "$0")/.." && pwd)"
-V=1.0.1
+V=1.0.2
 OUT="$P/build/Pfade"
 rm -rf "$OUT"; mkdir -p "$OUT/SKSE/Plugins/Pfade" "$OUT/PrismaUI/views/Pfade"
 cp "$P/build/esp/Pfade.esp" "$OUT/"
 python -I "$P/tools/make_seq.py" "$OUT"   # SEQ\Pfade.seq: without it the trainer dialogue of the start-game quest never loads
 cp "${PFADE_DLL:-$TEMP/PfadeDll-build/Pfade.dll}" "$OUT/SKSE/Plugins/"
 cp "$P/data/Pfade.ini" "$OUT/SKSE/Plugins/"
+mkdir -p "$OUT/meshes/Pfade/FX" "$OUT/textures/Pfade/FX"   # own effect art (tools/make_fx.py, 1.0.2)
+cp "$P/data/meshes/Pfade/FX/"*.nif "$OUT/meshes/Pfade/FX/"
+cp "$P/data/textures/Pfade/FX/"*.dds "$OUT/textures/Pfade/FX/"
 cp "$P/data/tree.json" "$OUT/SKSE/Plugins/Pfade/"
 mkdir -p "$OUT/SKSE/Plugins/Polyglot/Pfade" && cp "$P/data/Polyglot/"*.json "$OUT/SKSE/Plugins/Polyglot/Pfade/"   # translations for Polyglot (soft dependency)
 cp "$P/view/Pfade/index.html" "$OUT/PrismaUI/views/Pfade/"

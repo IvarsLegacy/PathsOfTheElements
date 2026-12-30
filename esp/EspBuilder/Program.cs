@@ -11,6 +11,7 @@
 //   0x816-0x818 MGEF Schock: weakness to fire/frost/shock (copies of the poison effects), 0x827 spell 8 s with all three
 //   0x819 MGEF + 0x828 lesser power "Pfade bedenken" (script archetype, no script: the DLL listens for the cast)
 //   0x850 KYWD PF_OwnHit (our own hits: the element perks skip them, the DLL already scaled them)
+//   0x870-0x875 ARTO effect art: hand glow fire/frost/shock, arrow trail fire/frost/shock (1.0.2)
 //   0x901-0x909 perks: +10 % magnitude of fire (901-903) / frost (904-906) / shock (907-909) spells
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -181,6 +182,21 @@ mcmQ.VirtualMachineAdapter = new QuestAdapter
     Aliases = { new QuestFragmentAlias { Property = new ScriptObjectProperty { Object = mcmQ.ToLink<ISkyrimMajorRecordGetter>(), Alias = 0 }, Scripts = { new ScriptEntry { Name = "SKI_PlayerLoadGameAlias" } } } },
 };
 mod.Quests.Add(mcmQ);
+
+// ---------------------------------------------------------------- 0x870-0x875 effect art (1.0.2): own meshes from tools/make_fx.py
+// hand glow on the drawn bow (0x870 fire, 0x871 frost, 0x872 shock) and arrow trail (0x873-0x875). The DLL applies them itself.
+var fxNames = new[] { "Feuer", "Frost", "Blitz" };
+for (int i = 0; i < 6; i++)
+{
+    var kind = i < 3 ? "Hand" : "Pfeil";
+    var el = fxNames[i % 3];
+    mod.ArtObjects.Add(new ArtObject(K((uint)(0x870 + i)), SkyrimRelease.SkyrimSE)
+    {
+        EditorID = $"PF_FX{kind}{el}",
+        Model = new Model { File = $"Pfade\\FX\\PF_{kind}{el}.nif" },
+        Type = ArtObject.TypeEnum.MagicHitEffect,
+    });
+}
 
 // ---------------------------------------------------------------- write
 // header 1.70, not Mutagen's default 1.71: Skyrim 1.5.97 and 1.6 before 1.6.1130 skip 1.71 plugins without Backported ESL Support

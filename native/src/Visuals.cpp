@@ -1,8 +1,9 @@
 // Pfade - the look of the element on the player's weapon (0.2). Nothing on the target: the effects sit on bow, hand and arrow.
 //
 //   weapon drawn        : the weapon carries the element like an enchanted weapon (enchant shader of the game's own
-//                         fire / frost / shock weapon enchantments), bow and melee
-//   bow drawn (aiming)  : the element gathers in the bow hand (casting art of the element's bolt spell)
+//                         fire / frost / shock weapon enchantments), bow and melee; on top the hit shader of the element's bolt spell
+//                         (burning / freezing / crackling, the enchant shader alone is hardly visible) and for frost Chillrend's art
+//   bow drawn (aiming)  : the element gathers in the bow hand (casting art of the bolt spell on the hand's magic node)
 //   arrow released      : a short burst at the bow (hand art of the bolt spell) and the arrow flies with the element
 //                         (casting art attached to the arrow: its particles stay behind as a trail)
 //
@@ -26,6 +27,8 @@ namespace PF::Visuals
 			RE::BGSArtObject*    enchantArt = nullptr;
 			RE::BGSArtObject*    castArt = nullptr;   // hand art of the element's bolt spell
 			RE::BGSArtObject*    burstArt = nullptr;  // hit art of the bolt spell
+			RE::TESEffectShader* hitShader = nullptr; // the burn / frost / shock shader of the element's bolt spell
+			RE::BGSArtObject*    trailArt = nullptr;  // 1.0.2: our own arrow trail (Pfade.esp 0x873-0x875)
 		};
 		Look g_look[3];
 		bool g_ready = false;
@@ -47,23 +50,39 @@ namespace PF::Visuals
 		// Fixed forms of Skyrim.esm (1.0.1). 1.0.0 followed the game's enchantment effects to their art; mods such as
 		// Visual Animated Enchants add their own art to those effects, and it then showed up on our bow. These IDs
 		// are the vanilla shader of each weapon enchantment and the hand art of each bolt spell.
-		struct LookIds { RE::FormID shader, cast; };
+		// 1.0.1 test: the enchant shader alone is hardly visible on a bow, so the glow also carries the hit shader of the
+		// element's bolt spell (the shader that makes a struck actor burn / freeze / crackle) and, for frost, Chillrend's art.
+		struct LookIds { RE::FormID shader, cast, hit, art; };
 		constexpr LookIds kLookIds[3] = {
-			{ 0x0004E810, 0x0001B211 },  // EnchFireFXShader,  Fireball01HandEffects
-			{ 0x0004FA1D, 0x000334B9 },  // EnchFrostFXShader, FrostBoltHandFX01
-			{ 0x00059EDA, 0x00058E9B },  // EnchShockFXShader, ShockHandEffects
+			{ 0x0004E810, 0x0001B211, 0x0001B212, 0 },           // EnchFireFXShader,  Fireball01HandEffects, FireFXShader
+			{ 0x0004FA1D, 0x000334B9, 0x000647B9, 0x0010A045 },  // EnchFrostFXShader, FrostBoltHandFX01, FrostSpikeFXShader, ChillrendEnchFX
+			{ 0x00059EDA, 0x00058E9B, 0x00057C67, 0 },           // EnchShockFXShader, ShockHandEffects, shock bolt hit shader
 		};
 
 		void FindLooks()
 		{
+			auto dh = RE::TESDataHandler::GetSingleton();
 			for (int e = 0; e < 3; ++e) {
 				auto& l = g_look[e];
+				// 1.0.2: own meshes (tools/make_fx.py). Tests showed the vanilla shaders on a weapon node stay invisible;
+				// only art with its own mesh shows on the bow. Fallback to the vanilla forms when Pfade.esp lacks them.
+				auto hand = dh ? dh->LookupForm<RE::BGSArtObject>(0x870 + e, "Pfade.esp") : nullptr;
+				auto trail = dh ? dh->LookupForm<RE::BGSArtObject>(0x873 + e, "Pfade.esp") : nullptr;
+				if (hand && trail) {
+					l = Look{};
+					l.enchantArt = hand;
+					l.trailArt = trail;
+					spdlog::info("look {}: own art hand {:08X}, arrow {:08X}", kName[e], hand->GetFormID(), trail->GetFormID());
+					continue;
+				}
 				l.enchantShader = RE::TESForm::LookupByID<RE::TESEffectShader>(kLookIds[e].shader);
-				l.enchantArt = nullptr;  // vanilla weapon enchantments have no art, only the shader
+				l.enchantArt = kLookIds[e].art ? RE::TESForm::LookupByID<RE::BGSArtObject>(kLookIds[e].art) : nullptr;
+				l.hitShader = RE::TESForm::LookupByID<RE::TESEffectShader>(kLookIds[e].hit);
 				l.castArt = RE::TESForm::LookupByID<RE::BGSArtObject>(kLookIds[e].cast);
 				l.burstArt = l.castArt;   // vanilla bolts have no hit art: a short flash of the hand art
-				spdlog::info("look {}: enchant shader {:08X}, hand art {:08X}", kName[e],
-					l.enchantShader ? l.enchantShader->GetFormID() : 0, l.castArt ? l.castArt->GetFormID() : 0);
+				spdlog::info("look {}: enchant shader {:08X}, hit shader {:08X}, weapon art {:08X}, hand art {:08X}", kName[e],
+					l.enchantShader ? l.enchantShader->GetFormID() : 0, l.hitShader ? l.hitShader->GetFormID() : 0,
+					l.enchantArt ? l.enchantArt->GetFormID() : 0, l.castArt ? l.castArt->GetFormID() : 0);
 			}
 			g_ready = true;
 		}
@@ -95,6 +114,12 @@ namespace PF::Visuals
 			if (!root) return nullptr;
 			return root->GetObjectByName(bow ? "SHIELD" : "WEAPON");
 		}
+		// the left hand's magic node, where the game itself hangs the hand art of a spell
+		RE::NiAVObject* HandNode(RE::PlayerCharacter* pc)
+		{
+			auto root = pc->Get3D(FirstPerson());
+			return root ? root->GetObjectByName("NPC L MagicNode [LMag]") : nullptr;
+		}
 
 		void Remember(RE::BGSArtObject* a)
 		{
@@ -123,7 +148,7 @@ namespace PF::Visuals
 			pl->ForEachShaderEffect([&](RE::ShaderReferenceEffect* fx) {
 				if (fx && fx->target.native_handle() == me) {
 					for (int e = 0; e < 3; ++e)
-						if (fx->effectData && fx->effectData == g_look[e].enchantShader) fx->finished = true;
+						if (fx->effectData && (fx->effectData == g_look[e].enchantShader || fx->effectData == g_look[e].hitShader)) fx->finished = true;
 				}
 				return RE::BSContainer::ForEachResult::kContinue;
 			});
@@ -145,6 +170,7 @@ namespace PF::Visuals
 			if (!node) { spdlog::info("glow: no weapon node yet"); return; }
 			auto& l = g_look[e];
 			if (l.enchantShader) pc->ApplyEffectShader(l.enchantShader, -1.0f, nullptr, false, false, node);
+			if (l.hitShader) pc->ApplyEffectShader(l.hitShader, -1.0f, nullptr, false, false, node);
 			if (l.enchantArt) pc->ApplyArtObject(l.enchantArt, -1.0f, nullptr, false, false, node);
 			g_glowElem = e;
 			g_glowBow = kind == 1;
@@ -169,7 +195,7 @@ namespace PF::Visuals
 			Glow();  // the bow is in the hand now
 			if (FirstPerson()) return;  // the hand art fills the whole screen from up close; the glowing bow is enough there
 			auto& l = g_look[e];
-			if (auto node = WeaponNode(pc, true); node && l.castArt) pc->ApplyArtObject(l.castArt, 1.6f, nullptr, false, false, node);
+			if (auto node = HandNode(pc); node && l.castArt) pc->ApplyArtObject(l.castArt, 1.6f, nullptr, false, false, node);
 		}
 
 		// the newest arrow of the player, a moment after the release
@@ -197,8 +223,10 @@ namespace PF::Visuals
 				return;
 			}
 			auto& l = g_look[e];
-			if (l.castArt) best->ApplyArtObject(l.castArt, 3.0f);
+			if (l.trailArt) best->ApplyArtObject(l.trailArt, 3.0f);
+			else if (l.castArt) best->ApplyArtObject(l.castArt, 3.0f);
 			if (l.enchantShader) best->ApplyEffectShader(l.enchantShader, 3.0f);
+			if (l.hitShader) best->ApplyEffectShader(l.hitShader, 3.0f);
 			static int logged = 0;
 			if (logged++ < 10) spdlog::info("arrow {:08X}: {} trail", best->GetFormID(), kName[e]);
 		}
@@ -209,7 +237,8 @@ namespace PF::Visuals
 			const int e = ElemFor(true);
 			if (e < 0 || !pc) return;
 			auto& l = g_look[e];
-			if (auto node = WeaponNode(pc, true); node && l.burstArt) pc->ApplyArtObject(l.burstArt, 0.7f, nullptr, false, false, node);
+			if (FirstPerson()) { Later(20, [e] { DecorateArrow(e, 5); }); return; }  // the hand art fills the screen up close
+			if (auto node = HandNode(pc); node && l.burstArt) pc->ApplyArtObject(l.burstArt, 0.7f, nullptr, false, false, node);
 			Later(20, [e] { DecorateArrow(e, 5); });
 		}
 
