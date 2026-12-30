@@ -21,7 +21,7 @@ Controls in the tree
 - Controller: D-pad or left stick move, A learns, X forgets, Y class (press twice to change), B closes.
 
 Visuals
-- With a conversion the weapon glows in its element, the bow sparks when drawn and the arrow flies with a trail.
+- With a conversion the element gathers at your drawn bow and the arrow flies with an elemental trail (own effect meshes).
   "Weapon glow and arrow trails" on the MCM page (or bVisuals = 0 in Data\MCM\Config\Pfade\settings.ini) switches this off.
 
 What the tree does
@@ -38,7 +38,8 @@ Requirements
 - Skyrim SE 1.5.97 or AE 1.6.x (not VR, not the 1.7 beta), one download for both
 - SKSE64, Address Library for SKSE Plugins
 - Prisma UI or Magelight UI (one of the two)
-- Optional: MCM Helper (settings page), Polyglot (switch the language in game)
+- Optional: MCM Helper (settings page), Polyglot (switch the language in game), Mod Atlas (in-game guide:
+  SKSE\Plugins\SkyrimTutorials\Packs\lenceviox-paths-of-the-elements.json)
 
 Translations
 - German is included. With Polyglot - In-Game Translation Framework installed (optional), the tree window, messages

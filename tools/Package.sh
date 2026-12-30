@@ -13,6 +13,7 @@ cp "$P/data/Pfade.ini" "$OUT/SKSE/Plugins/"
 mkdir -p "$OUT/meshes/Pfade/FX" "$OUT/textures/Pfade/FX"   # own effect art (tools/make_fx.py, 1.0.2)
 cp "$P/data/meshes/Pfade/FX/"*.nif "$OUT/meshes/Pfade/FX/"
 cp "$P/data/textures/Pfade/FX/"*.dds "$OUT/textures/Pfade/FX/"
+mkdir -p "$OUT/SKSE/Plugins/SkyrimTutorials/Packs" && cp "$P/data/ModAtlas/"*.json "$OUT/SKSE/Plugins/SkyrimTutorials/Packs/"   # in-game guide for Mod Atlas (optional)
 cp "$P/data/tree.json" "$OUT/SKSE/Plugins/Pfade/"
 mkdir -p "$OUT/SKSE/Plugins/Polyglot/Pfade" && cp "$P/data/Polyglot/"*.json "$OUT/SKSE/Plugins/Polyglot/Pfade/"   # translations for Polyglot (soft dependency)
 cp "$P/view/Pfade/index.html" "$OUT/PrismaUI/views/Pfade/"
