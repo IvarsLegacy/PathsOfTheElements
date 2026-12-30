@@ -28,6 +28,7 @@ namespace PF::Visuals
 			RE::BGSArtObject*    castArt = nullptr;   // hand art of the element's bolt spell
 			RE::BGSArtObject*    burstArt = nullptr;  // hit art of the bolt spell
 			RE::TESEffectShader* hitShader = nullptr; // the burn / frost / shock shader of the element's bolt spell
+			RE::BGSArtObject*    trailArt = nullptr;  // 1.0.2: our own arrow trail (Pfade.esp 0x873-0x875)
 		};
 		Look g_look[3];
 		bool g_ready = false;
@@ -60,8 +61,20 @@ namespace PF::Visuals
 
 		void FindLooks()
 		{
+			auto dh = RE::TESDataHandler::GetSingleton();
 			for (int e = 0; e < 3; ++e) {
 				auto& l = g_look[e];
+				// 1.0.2: own meshes (tools/make_fx.py). Tests showed the vanilla shaders on a weapon node stay invisible;
+				// only art with its own mesh shows on the bow. Fallback to the vanilla forms when Pfade.esp lacks them.
+				auto hand = dh ? dh->LookupForm<RE::BGSArtObject>(0x870 + e, "Pfade.esp") : nullptr;
+				auto trail = dh ? dh->LookupForm<RE::BGSArtObject>(0x873 + e, "Pfade.esp") : nullptr;
+				if (hand && trail) {
+					l = Look{};
+					l.enchantArt = hand;
+					l.trailArt = trail;
+					spdlog::info("look {}: own art hand {:08X}, arrow {:08X}", kName[e], hand->GetFormID(), trail->GetFormID());
+					continue;
+				}
 				l.enchantShader = RE::TESForm::LookupByID<RE::TESEffectShader>(kLookIds[e].shader);
 				l.enchantArt = kLookIds[e].art ? RE::TESForm::LookupByID<RE::BGSArtObject>(kLookIds[e].art) : nullptr;
 				l.hitShader = RE::TESForm::LookupByID<RE::TESEffectShader>(kLookIds[e].hit);
@@ -210,7 +223,8 @@ namespace PF::Visuals
 				return;
 			}
 			auto& l = g_look[e];
-			if (l.castArt) best->ApplyArtObject(l.castArt, 3.0f);
+			if (l.trailArt) best->ApplyArtObject(l.trailArt, 3.0f);
+			else if (l.castArt) best->ApplyArtObject(l.castArt, 3.0f);
 			if (l.enchantShader) best->ApplyEffectShader(l.enchantShader, 3.0f);
 			if (l.hitShader) best->ApplyEffectShader(l.hitShader, 3.0f);
 			static int logged = 0;

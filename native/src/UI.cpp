@@ -211,7 +211,7 @@ namespace PF::UI
 			md.size = sizeof(md);
 			md.modId = "Pfade";
 			md.displayName = "Paths of the Elements";
-			md.modVersion = ML::PackVersion(1, 0, 1);
+			md.modVersion = ML::PackVersion(1, 0, 2);
 			md.minHostVersion = ML::PackVersion(1, 0, 0);
 			md.callbackThread = ML::CallbackThread::GameThread;
 			md.onEvent = MlEvent;

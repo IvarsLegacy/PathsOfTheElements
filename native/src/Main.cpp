@@ -101,7 +101,7 @@ namespace
 using namespace std::literals;
 #ifndef PFADE_BUILD17  // the 1.7 build: the library writes the plugin info itself (xmake rule)
 SKSEPluginInfo(
-	.Version = { 1, 0, 1, 0 },
+	.Version = { 1, 0, 2, 0 },
 	.Name = "Pfade"sv,
 	.Author = "LencevioX"sv,
 	.SupportEmail = ""sv,
