@@ -1,4 +1,4 @@
-Paths of the Elements 1.0.0
+Paths of the Elements 1.0.1
 Copyright (C) 2026 LencevioX
 ===========================
 

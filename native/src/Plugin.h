@@ -16,7 +16,7 @@
 namespace PF
 {
 	inline constexpr const char* kEsp = "Pfade.esp";
-	inline constexpr const char* kVersion = "1.0.0";
+	inline constexpr const char* kVersion = "1.0.1";
 	inline constexpr const char* kIni = "Data/SKSE/Plugins/Pfade.ini";
 	inline constexpr const char* kTree = "Data/SKSE/Plugins/Pfade/tree.json";
 

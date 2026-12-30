@@ -1,13 +1,14 @@
 // Pfade - the look of the element on the player's weapon (0.2). Nothing on the target: the effects sit on bow, hand and arrow.
 //
-//   weapon drawn        : the weapon carries the element like an enchanted weapon (enchant shader + enchant art of the
-//                         game's own fire / frost / shock weapon enchantments), bow and melee
+//   weapon drawn        : the weapon carries the element like an enchanted weapon (enchant shader of the game's own
+//                         fire / frost / shock weapon enchantments), bow and melee
 //   bow drawn (aiming)  : the element gathers in the bow hand (casting art of the element's bolt spell)
-//   arrow released      : a short burst at the bow (hit art of the bolt spell) and the arrow flies with the element
+//   arrow released      : a short burst at the bow (hand art of the bolt spell) and the arrow flies with the element
 //                         (casting art attached to the arrow: its particles stay behind as a trail)
 //
 // The element is the one the tree converts most to (bow or melee), Fire Avatar makes it fire. No conversion = no effect.
-// Only vanilla effects (Skyrim.esm), found by their data at load - no hard-coded form IDs, no new files.
+// Only vanilla effects: fixed forms of Skyrim.esm (see kLookIds), so art that other mods add to the game's
+// enchantments does not show up here. No new files.
 // Event driven: equip, animation events of the player (weaponDraw / weaponSheathe / bowDraw / arrowRelease), game load.
 // Nothing runs on a timer. [Visuals] Enable=0 in Pfade.ini switches it all off.
 #include "Plugin.h"
@@ -28,7 +29,6 @@ namespace PF::Visuals
 		};
 		Look g_look[3];
 		bool g_ready = false;
-		const char* kKw[3] = { "MagicDamageFire", "MagicDamageFrost", "MagicDamageShock" };
 		const char* kName[3] = { "fire", "frost", "shock" };
 
 		// which effects are ours right now (to finish them again)
@@ -44,56 +44,26 @@ namespace PF::Visuals
 			return cam && cam->IsInFirstPerson();
 		}
 
-		bool FromSkyrimEsm(RE::TESForm* f)
-		{
-			auto file = f ? f->GetFile(0) : nullptr;
-			return file && std::string_view(file->GetFilename()) == "Skyrim.esm";
-		}
+		// Fixed forms of Skyrim.esm (1.0.1). 1.0.0 followed the game's enchantment effects to their art; mods such as
+		// Visual Animated Enchants add their own art to those effects, and it then showed up on our bow. These IDs
+		// are the vanilla shader of each weapon enchantment and the hand art of each bolt spell.
+		struct LookIds { RE::FormID shader, cast; };
+		constexpr LookIds kLookIds[3] = {
+			{ 0x0004E810, 0x0001B211 },  // EnchFireFXShader,  Fireball01HandEffects
+			{ 0x0004FA1D, 0x000334B9 },  // EnchFrostFXShader, FrostBoltHandFX01
+			{ 0x00059EDA, 0x00058E9B },  // EnchShockFXShader, ShockHandEffects
+		};
 
 		void FindLooks()
 		{
-			auto dh = RE::TESDataHandler::GetSingleton();
-			if (!dh) return;
-			RE::BGSArtObject* anyCast[3]{};
-			RE::BGSArtObject* anyHit[3]{};
-			int seen[3]{};
-			for (auto mg : dh->GetFormArray<RE::EffectSetting>()) {
-				if (!mg || !FromSkyrimEsm(mg) || mg->data.primaryAV != RE::ActorValue::kHealth) continue;
-				// shock damage also drains magicka: that is the dual value modifier
-				const auto arch = mg->GetArchetype();
-				if (arch != RE::EffectSetting::Archetype::kValueModifier && arch != RE::EffectSetting::Archetype::kDualValueModifier) continue;
-				int e = -1;
-				for (int i = 0; i < 3; ++i) if (mg->HasKeywordString(kKw[i])) e = i;
-				if (e < 0) continue;
-				auto& l = g_look[e];
-				const auto& d = mg->data;
-				++seen[e];
-				if (d.castingArt && !anyCast[e]) anyCast[e] = d.castingArt;
-				if (d.hitEffectArt && !anyHit[e]) anyHit[e] = d.hitEffectArt;
-				// weapon enchantment: fire and forget, contact
-				if (d.castingType == RE::MagicSystem::CastingType::kFireAndForget && d.delivery == RE::MagicSystem::Delivery::kTouch &&
-					(d.enchantShader || d.enchantEffectArt)) {
-					if (!l.enchantShader || (!l.enchantArt && d.enchantEffectArt)) {
-						if (d.enchantShader) l.enchantShader = d.enchantShader;
-						if (d.enchantEffectArt) l.enchantArt = d.enchantEffectArt;
-					}
-				}
-				// bolt spell: aimed, fire and forget, with hand art and hit art
-				if (d.castingType == RE::MagicSystem::CastingType::kFireAndForget && d.delivery == RE::MagicSystem::Delivery::kAimed &&
-					d.castingArt && d.hitEffectArt && !l.castArt) {
-					l.castArt = d.castingArt;
-					l.burstArt = d.hitEffectArt;
-				}
-			}
 			for (int e = 0; e < 3; ++e) {
 				auto& l = g_look[e];
-				// no aimed bolt with both arts: take any hand and hit art of the element
-				if (!l.castArt) l.castArt = anyCast[e];
-				if (!l.burstArt) l.burstArt = anyHit[e] ? anyHit[e] : l.enchantArt;
-				spdlog::info("look {}: {} effects", kName[e], seen[e]);
-				spdlog::info("look {}: enchant shader {:08X}, enchant art {:08X}, hand art {:08X}, burst art {:08X}", kName[e],
-					l.enchantShader ? l.enchantShader->GetFormID() : 0, l.enchantArt ? l.enchantArt->GetFormID() : 0,
-					l.castArt ? l.castArt->GetFormID() : 0, l.burstArt ? l.burstArt->GetFormID() : 0);
+				l.enchantShader = RE::TESForm::LookupByID<RE::TESEffectShader>(kLookIds[e].shader);
+				l.enchantArt = nullptr;  // vanilla weapon enchantments have no art, only the shader
+				l.castArt = RE::TESForm::LookupByID<RE::BGSArtObject>(kLookIds[e].cast);
+				l.burstArt = l.castArt;   // vanilla bolts have no hit art: a short flash of the hand art
+				spdlog::info("look {}: enchant shader {:08X}, hand art {:08X}", kName[e],
+					l.enchantShader ? l.enchantShader->GetFormID() : 0, l.castArt ? l.castArt->GetFormID() : 0);
 			}
 			g_ready = true;
 		}
