@@ -31,6 +31,8 @@ TRAINERS = [
     ('calcelmo', 'Calcelmo', 'Skyrim.esm|0x01338E', 'Markarth', []),
     ('faralda', 'Faralda', 'Skyrim.esm|0x01C197', 'Winterhold', ['arcanist']),
     ('burguk', 'Burguk', 'Skyrim.esm|0x013B79', 'Dushnikh Yal', []),
+    ('falion', 'Falion', 'Skyrim.esm|0x0135E9', 'Morthal', []),            # 1.1
+    ('brina', 'Brina Merilis', 'Skyrim.esm|0x01A6B7', 'Dawnstar', []),      # 1.1
 ]
 CLASSES = [
     ('ranger', 'Ranger', 'start_ranger', 'Bows. Elemental arrows from any bow, quick on their feet.'),
@@ -87,10 +89,18 @@ STAT = {
     'burn_explode': ('', 'Enemies that die while Burning explode for {}% of their maximum Health as Fire Damage within 4 m'),
     'chain_bow': ('', 'Bow Hits with Elemental Damage chain to one more Enemy within 8 m (50% of the Elemental Damage)'),
     'chain_shock': ('', 'Shock Hits chain to one more Enemy within 8 m (50% of the Shock Damage)'),
+    # 1.1 (DLL part still open, see Pfade-1.1-Konzept.md)
+    'expose_fire': ('', 'Your first Fire Hit on an Enemy Exposes it to Fire: -20% Fire Resistance for 6 seconds'),
+    'expose_frost': ('', 'Your first Frost Hit on an Enemy Exposes it to Frost: -20% Frost Resistance for 6 seconds'),
+    'expose_shock': ('', 'Your first Shock Hit on an Enemy Exposes it to Shock: -20% Shock Resistance for 6 seconds'),
+    'expose_eff': ('Exposure Effect', '{}% increased Effect of Exposure'),
+    'ailment_dur_exposed': ('', 'Burning, Chill and Shock last {}% longer on Exposed Enemies'),
+    'fork_bow': ('', 'Elemental Bow Hits fork to two more Enemies within 8 m (50% of the Elemental Damage), once per Arrow'),
+    'block_inc': ('Block', '{}% increased Block Effectiveness'),
 }
 KEYSTONE_TXT = {
     'ks_pointblank': 'Up to 30% more Bow Damage within 10 m, 20% less beyond 30 m',
-    'ks_overload': 'After a Critical Hit, 40% more Elemental Damage from Weapons and Arrows for 8 seconds',
+    'ks_overload': 'After a Critical Hit, 40% more Elemental Damage from Weapons and Arrows for 8 seconds. Increased Damage with Critical Hits no longer applies to you',
     'ks_equilibrium': 'Elemental Weapon Hits make the target take 25% more Damage from the other two Elements and 25% less from the same one for 5 seconds',
     'ks_avatar': '50% of Shock and Frost Damage is converted to Fire. You can no longer Chill, Freeze or Shock',
 }
@@ -364,6 +374,32 @@ add('conflux', 'notable', 'Elemental Conflux', 'faralda', 0, 1250, dict(elem_inc
 path('bow_conv_shock', 'conflux', [dict(elem_inc=5)], 'faralda')
 path('m_conv_fire', 'conflux', [dict(elem_inc=5)], 'faralda')
 path('weapon_master', 'conflux', [dict(elem_inc=4, life=6)], 'faralda')
+
+# ====================================================================== 1.1: Falion (Morthal) - Decay, between the fire and frost tracks
+decay = cluster(-390, -1060, 120, [dict(ailment_eff=6), dict(burn_duration=8), dict(ailment_eff=6), dict(burn_duration=8), dict(ailment_eff=6)],
+                ('exp_deep', 'Deep Wounds', dict(expose_eff=50), {'elem': 'phys', 'icon': 'frost_shatter'}), 'falion', a0=-200)
+link(near(decay, -540, -770), near(f_c2, -390, -1060))
+link(near(decay, -230, -770), near(i_c1, -390, -1060))
+for nid, nm, key, xy, ic in (('exp_fire', 'Searing Mark', 'fire', (-640, -1180), 'fire_pyre'),
+                             ('exp_frost', 'Frost Mark', 'frost', (-330, -1300), 'frost_snap'),
+                             ('exp_shock', 'Storm Mark', 'shock', (390, -1300), 'shock_conductor')):
+    add(nid, 'notable', nm, 'falion', *xy, {f'expose_{key}': 1}, elem=key, icon=ic)
+path(near(decay, -640, -1180), 'exp_fire', [dict(burn_duration=8)], 'falion')
+path(near(decay, -330, -1300), 'exp_frost', [dict(ailment_eff=6)], 'falion')
+path('frost_shatter', 'exp_shock', [dict(ailment_eff=6), dict(shock_inc=6)], 'falion', bend=-60)
+add('fal_curse', 'notable', 'Lingering Malice', 'falion', -560, -1380, dict(ailment_dur_exposed=25), elem='phys', icon='fire_smoulder')
+link('fal_curse', 'exp_fire'); path('fal_curse', 'exp_frost', [dict(ailment_eff=6)], 'falion')
+
+# ====================================================================== 1.1: Niruin - Forked Flight
+add('bow_fork', 'notable', 'Forked Flight', 'niruin', -1500, 1420, dict(fork_bow=1), elem='phys', icon='bow_split')
+path('bow_split', 'bow_fork', [dict(bow_inc=6), dict(bow_inc=6)], 'niruin', bend=50)
+path('ks_pointblank', 'bow_fork', [dict(bow_inc=6), dict(bow_inc=6)], 'niruin', bend=-30)
+
+# ====================================================================== 1.1: Brina Merilis (Dawnstar) - Shield Wall, between Weapon Master and Elemental Conflux
+wall = cluster(300, 1480, 110, [dict(life=12), dict(armor=20), dict(block_inc=6), dict(armor=20), dict(life=12), dict(block_inc=6)],
+               ('shield_wall', 'Shield Wall', dict(block_inc=20, armor=40), {'elem': 'def', 'icon': 'iron_will'}), 'brina', a0=180, closed=True)
+link(near(wall, 380, 1240), 'm_conv_fire')
+link(near(wall, 0, 1250), 'conflux')
 
 # ====================================================================== write + check
 nodes = [N[i] for i in ORDER]

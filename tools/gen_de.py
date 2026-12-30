@@ -48,6 +48,15 @@ FIX = {
     'One-handed weapons, precise and relentless. With Soulcore Blades a spellblade.': 'Einhandwaffen, präzise und unerbittlich. Mit Soulcore-Klingen eine Zauberklinge.',
     'Bow and the three elements. With Soulcore Bows spells through the bow.': 'Bogen und die drei Elemente. Mit Soulcore-Bögen Zauber durch den Bogen.',
     # trainers and places (German Skyrim)
+    # 1.1
+    'Falion': 'Falion', 'Morthal': 'Morthal', 'Brina Merilis': 'Brina Merilis', 'Dawnstar': 'Dämmerstern',
+    'Increased Damage with Critical Hits no longer applies to you': 'Mehr Schaden bei kritischen Treffern wirkt bei dir nicht mehr',
+    'Deep Wounds': 'Tiefe Wunden', 'Searing Mark': 'Glutmal', 'Frost Mark': 'Frostmal', 'Storm Mark': 'Sturmmal',
+    'Lingering Malice': 'Anhaltende Bosheit', 'Forked Flight': 'Gegabelter Flug', 'Block': 'Blocken', 'Shield Wall': 'Schildwall',
+    'Your first Fire Hit on an Enemy Exposes it to Fire: -20% Fire Resistance for 6 seconds': 'Dein erster Feuertreffer an einem Gegner entblößt ihn: −20 % Feuerresistenz für 6 Sekunden',
+    'Your first Frost Hit on an Enemy Exposes it to Frost: -20% Frost Resistance for 6 seconds': 'Dein erster Frosttreffer an einem Gegner entblößt ihn: −20 % Frostresistenz für 6 Sekunden',
+    'Your first Shock Hit on an Enemy Exposes it to Shock: -20% Shock Resistance for 6 seconds': 'Dein erster Schocktreffer an einem Gegner entblößt ihn: −20 % Schockresistenz für 6 Sekunden',
+    'Elemental Bow Hits fork to two more Enemies within 8 m (50% of the Elemental Damage), once per Arrow': 'Elementare Bogentreffer gabeln sich auf zwei weitere Gegner im Umkreis von 8 m (50 % des Elementarschadens), einmal je Pfeil',
     'Faendal': 'Faendal', 'Aela the Huntress': 'Aela die Jägerin', 'Vilkas': 'Vilkas', 'Athis': 'Athis', 'Niruin': 'Niruin',
     'Torbjorn Shatter-Shield': 'Torbjorn Splitterschild', 'Wuunferth the Unliving': 'Wuunferth der Untote', 'Sybille Stentor': 'Sybille Stentor',
     'Calcelmo': 'Calcelmo', 'Faralda': 'Faralda', 'Burguk': 'Burguk',
@@ -109,8 +118,8 @@ FIX = {
         'Gegner, die brennend sterben, explodieren und verursachen 10 % ihrer maximalen Gesundheit als Feuerschaden im Umkreis von 4 m',
     'Elemental Weapon Hits make the target take 25% more Damage from the other two Elements and 25% less from the same one for 5 seconds':
         'Waffentreffer mit einem Element lassen das Ziel 5 Sekunden lang 25 % mehr Schaden durch die beiden anderen Elemente und 25 % weniger durch dasselbe erleiden',
-    'After a Critical Hit, 40% more Elemental Damage from Weapons and Arrows for 8 seconds':
-        'Nach einem kritischen Treffer 8 Sekunden lang 40 % mehr Elementarschaden durch Waffen und Pfeile',
+    'After a Critical Hit, 40% more Elemental Damage from Weapons and Arrows for 8 seconds. Increased Damage with Critical Hits no longer applies to you':
+        'Nach einem kritischen Treffer 8 Sekunden lang 40 % mehr Elementarschaden durch Waffen und Pfeile. Mehr Schaden bei kritischen Treffern wirkt bei dir nicht mehr',
     'Shock Hits chain to one more Enemy within 8 m (50% of the Shock Damage)':
         'Schocktreffer springen auf einen weiteren Gegner im Umkreis von 8 m über (50 % des Schockschadens)',
     'Spells from Soulcore Bows and Blades are 15% stronger (needs Marvellite Soulcore)':
@@ -126,6 +135,9 @@ REGEN = {'Movement Speed': 'mehr Bewegungstempo', 'Stamina Regeneration': 'schne
 MAXI = {'Health': 'maximale Gesundheit', 'Stamina': 'maximale Ausdauer', 'Magicka': 'maximale Magicka'}
 AGAINST = {'Burning Enemies': 'brennende Gegner', 'Chilled or Frozen Enemies': 'unterkühlte oder erstarrte Gegner', 'Shocked Enemies': 'geschockte Gegner'}
 RULES = [
+    (r'(\d+)% increased Effect of Exposure', lambda m: f'{m[1]} % stärkere Entblößung'),
+    (r'(\d+)% increased Block Effectiveness', lambda m: f'{m[1]} % mehr Blockwirkung'),
+    (r'Burning, Chill and Shock last (\d+)% longer on Exposed Enemies', lambda m: f'Brand, Kälte und Schock halten an entblößten Gegnern {m[1]} % länger'),
     (r'(\d+)% increased Damage with (.+)', lambda m: WITH.get(m[2]) and f'{m[1]} % mehr Schaden mit {WITH[m[2]]}'),
     (r'(\d+)% increased (.+ Damage)', lambda m: INC.get(m[2]) and f'{m[1]} % mehr {INC[m[2]]}'),
     (r'(\d+)% increased (Movement Speed|Stamina Regeneration|Health Regeneration)', lambda m: f'{m[1]} % {REGEN[m[2]]}'),

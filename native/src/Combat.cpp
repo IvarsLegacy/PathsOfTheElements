@@ -193,7 +193,7 @@ namespace PF::Combat
 			else inc = Tree::Stat("melee_inc") + Tree::Stat(cat == Cat::TwoHand ? "melee2h_inc" : "melee1h_inc");
 			if (power && cat != Cat::Bow) inc += Tree::Stat("power_inc");
 			if (hit.flags.any(RE::HitData::Flag::kSneakAttack)) inc += Tree::Stat("sneak_inc");
-			if (hit.flags.any(RE::HitData::Flag::kCritical)) inc += Tree::Stat("crit_inc");
+			if (hit.flags.any(RE::HitData::Flag::kCritical) && Tree::Stat("ks_overload") <= 0) inc += Tree::Stat("crit_inc");  // 1.1: Overload takes crit damage boni away
 			{
 				std::scoped_lock l(g_mx);  // "increased damage against burning / chilled / shocked enemies"
 				if (auto it = g_targets.find(victim->GetFormID()); it != g_targets.end()) {

@@ -88,6 +88,20 @@
    "npc": "Skyrim.esm|0x013B79",
    "place": "Dushnikh Yal",
    "classes": []
+  },
+  {
+   "id": "falion",
+   "name": "Falion",
+   "npc": "Skyrim.esm|0x0135E9",
+   "place": "Morthal",
+   "classes": []
+  },
+  {
+   "id": "brina",
+   "name": "Brina Merilis",
+   "npc": "Skyrim.esm|0x01A6B7",
+   "place": "Dawnstar",
+   "classes": []
   }
  ],
  "classes": [
@@ -919,7 +933,8 @@
    "y": 1060,
    "links": [
     "p035",
-    "p036"
+    "p036",
+    "p157"
    ],
    "fx": {
     "chain_bow": 1
@@ -955,7 +970,8 @@
    "y": 1290,
    "links": [
     "p036",
-    "p032"
+    "p032",
+    "p159"
    ],
    "fx": {
     "ks_pointblank": 1
@@ -1775,7 +1791,8 @@
    "y": 1240,
    "links": [
     "p066",
-    "p145"
+    "p145",
+    "p163"
    ],
    "fx": {
     "conv_melee_fire": 30
@@ -2342,7 +2359,8 @@
     "p092",
     "p094",
     "fire_pyre",
-    "p103"
+    "p103",
+    "p151"
    ],
    "fx": {
     "fire_inc": 8
@@ -2601,7 +2619,8 @@
    "links": [
     "p104",
     "frost_hand",
-    "p093"
+    "p093",
+    "p150"
    ],
    "fx": {
     "freeze_build": 15
@@ -2843,7 +2862,8 @@
    "y": -1020,
    "links": [
     "p112",
-    "frost_heart"
+    "frost_heart",
+    "p154"
    ],
    "fx": {
     "shatter": 30,
@@ -3187,7 +3207,7 @@
    "fx": {
     "ks_overload": 1
    },
-   "desc": "After a Critical Hit, 40% more Elemental Damage from Weapons and Arrows for 8 seconds",
+   "desc": "After a Critical Hit, 40% more Elemental Damage from Weapons and Arrows for 8 seconds. Increased Damage with Critical Hits no longer applies to you",
    "icon": "ks_overload",
    "elem": "shock",
    "minLevel": 25
@@ -3629,7 +3649,8 @@
    "links": [
     "p144",
     "p145",
-    "p146"
+    "p146",
+    "p162"
    ],
    "fx": {
     "elem_inc": 15,
@@ -3693,6 +3714,500 @@
    "desc": "4% increased Elemental Damage. +6 to maximum Health",
    "icon": "small_core",
    "elem": ""
+  },
+  {
+   "id": "p147",
+   "type": "small",
+   "name": "Ailment Effect",
+   "trainer": "falion",
+   "x": -503,
+   "y": -1019,
+   "links": [
+    "p148",
+    "exp_deep"
+   ],
+   "fx": {
+    "ailment_eff": 6
+   },
+   "desc": "6% increased Effect of Burning, Chill, Freeze and Shock",
+   "icon": "small_core",
+   "elem": ""
+  },
+  {
+   "id": "p148",
+   "type": "small",
+   "name": "Burning Duration",
+   "trainer": "falion",
+   "x": -459,
+   "y": -1158,
+   "links": [
+    "p147",
+    "p149",
+    "p152"
+   ],
+   "fx": {
+    "burn_duration": 8
+   },
+   "desc": "Burning lasts 8% longer",
+   "icon": "small_fire",
+   "elem": "fire"
+  },
+  {
+   "id": "p149",
+   "type": "small",
+   "name": "Ailment Effect",
+   "trainer": "falion",
+   "x": -313,
+   "y": -1152,
+   "links": [
+    "p148",
+    "p150",
+    "exp_deep",
+    "p153"
+   ],
+   "fx": {
+    "ailment_eff": 6
+   },
+   "desc": "6% increased Effect of Burning, Chill, Freeze and Shock",
+   "icon": "small_core",
+   "elem": ""
+  },
+  {
+   "id": "p150",
+   "type": "small",
+   "name": "Burning Duration",
+   "trainer": "falion",
+   "x": -281,
+   "y": -1009,
+   "links": [
+    "p149",
+    "p151",
+    "p103"
+   ],
+   "fx": {
+    "burn_duration": 8
+   },
+   "desc": "Burning lasts 8% longer",
+   "icon": "small_fire",
+   "elem": "fire"
+  },
+  {
+   "id": "p151",
+   "type": "small",
+   "name": "Ailment Effect",
+   "trainer": "falion",
+   "x": -411,
+   "y": -942,
+   "links": [
+    "p150",
+    "p093"
+   ],
+   "fx": {
+    "ailment_eff": 6
+   },
+   "desc": "6% increased Effect of Burning, Chill, Freeze and Shock",
+   "icon": "small_core",
+   "elem": ""
+  },
+  {
+   "id": "exp_deep",
+   "type": "notable",
+   "name": "Deep Wounds",
+   "trainer": "falion",
+   "x": -390,
+   "y": -1060,
+   "links": [
+    "p147",
+    "p149"
+   ],
+   "fx": {
+    "expose_eff": 50
+   },
+   "desc": "50% increased Effect of Exposure",
+   "icon": "frost_shatter",
+   "elem": "phys"
+  },
+  {
+   "id": "exp_fire",
+   "type": "notable",
+   "name": "Searing Mark",
+   "trainer": "falion",
+   "x": -640,
+   "y": -1180,
+   "links": [
+    "p152",
+    "fal_curse"
+   ],
+   "fx": {
+    "expose_fire": 1
+   },
+   "desc": "Your first Fire Hit on an Enemy Exposes it to Fire: -20% Fire Resistance for 6 seconds",
+   "icon": "fire_pyre",
+   "elem": "fire"
+  },
+  {
+   "id": "exp_frost",
+   "type": "notable",
+   "name": "Frost Mark",
+   "trainer": "falion",
+   "x": -330,
+   "y": -1300,
+   "links": [
+    "p153",
+    "p156"
+   ],
+   "fx": {
+    "expose_frost": 1
+   },
+   "desc": "Your first Frost Hit on an Enemy Exposes it to Frost: -20% Frost Resistance for 6 seconds",
+   "icon": "frost_snap",
+   "elem": "frost"
+  },
+  {
+   "id": "exp_shock",
+   "type": "notable",
+   "name": "Storm Mark",
+   "trainer": "falion",
+   "x": 390,
+   "y": -1300,
+   "links": [
+    "p155"
+   ],
+   "fx": {
+    "expose_shock": 1
+   },
+   "desc": "Your first Shock Hit on an Enemy Exposes it to Shock: -20% Shock Resistance for 6 seconds",
+   "icon": "shock_conductor",
+   "elem": "shock"
+  },
+  {
+   "id": "p152",
+   "type": "small",
+   "name": "Burning Duration",
+   "trainer": "falion",
+   "x": -550,
+   "y": -1169,
+   "links": [
+    "p148",
+    "exp_fire"
+   ],
+   "fx": {
+    "burn_duration": 8
+   },
+   "desc": "Burning lasts 8% longer",
+   "icon": "small_fire",
+   "elem": "fire"
+  },
+  {
+   "id": "p153",
+   "type": "small",
+   "name": "Ailment Effect",
+   "trainer": "falion",
+   "x": -322,
+   "y": -1226,
+   "links": [
+    "p149",
+    "exp_frost"
+   ],
+   "fx": {
+    "ailment_eff": 6
+   },
+   "desc": "6% increased Effect of Burning, Chill, Freeze and Shock",
+   "icon": "small_core",
+   "elem": ""
+  },
+  {
+   "id": "p154",
+   "type": "small",
+   "name": "Ailment Effect",
+   "trainer": "falion",
+   "x": 202,
+   "y": -1145,
+   "links": [
+    "frost_shatter",
+    "p155"
+   ],
+   "fx": {
+    "ailment_eff": 6
+   },
+   "desc": "6% increased Effect of Burning, Chill, Freeze and Shock",
+   "icon": "small_core",
+   "elem": ""
+  },
+  {
+   "id": "p155",
+   "type": "small",
+   "name": "Shock Damage",
+   "trainer": "falion",
+   "x": 276,
+   "y": -1239,
+   "links": [
+    "p154",
+    "exp_shock"
+   ],
+   "fx": {
+    "shock_inc": 6
+   },
+   "desc": "6% increased Shock Damage",
+   "icon": "small_shock",
+   "elem": "shock"
+  },
+  {
+   "id": "fal_curse",
+   "type": "notable",
+   "name": "Lingering Malice",
+   "trainer": "falion",
+   "x": -560,
+   "y": -1380,
+   "links": [
+    "exp_fire",
+    "p156"
+   ],
+   "fx": {
+    "ailment_dur_exposed": 25
+   },
+   "desc": "Burning, Chill and Shock last 25% longer on Exposed Enemies",
+   "icon": "fire_smoulder",
+   "elem": "phys"
+  },
+  {
+   "id": "p156",
+   "type": "small",
+   "name": "Ailment Effect",
+   "trainer": "falion",
+   "x": -445,
+   "y": -1340,
+   "links": [
+    "fal_curse",
+    "exp_frost"
+   ],
+   "fx": {
+    "ailment_eff": 6
+   },
+   "desc": "6% increased Effect of Burning, Chill, Freeze and Shock",
+   "icon": "small_core",
+   "elem": ""
+  },
+  {
+   "id": "bow_fork",
+   "type": "notable",
+   "name": "Forked Flight",
+   "trainer": "niruin",
+   "x": -1500,
+   "y": 1420,
+   "links": [
+    "p158",
+    "p160"
+   ],
+   "fx": {
+    "fork_bow": 1
+   },
+   "desc": "Elemental Bow Hits fork to two more Enemies within 8 m (50% of the Elemental Damage), once per Arrow",
+   "icon": "bow_split",
+   "elem": "phys"
+  },
+  {
+   "id": "p157",
+   "type": "small",
+   "name": "Bow Damage",
+   "trainer": "niruin",
+   "x": -1405,
+   "y": 1159,
+   "links": [
+    "bow_split",
+    "p158"
+   ],
+   "fx": {
+    "bow_inc": 6
+   },
+   "desc": "6% increased Damage with Bows",
+   "icon": "small_bow",
+   "elem": ""
+  },
+  {
+   "id": "p158",
+   "type": "small",
+   "name": "Bow Damage",
+   "trainer": "niruin",
+   "x": -1471,
+   "y": 1279,
+   "links": [
+    "p157",
+    "bow_fork"
+   ],
+   "fx": {
+    "bow_inc": 6
+   },
+   "desc": "6% increased Damage with Bows",
+   "icon": "small_bow",
+   "elem": ""
+  },
+  {
+   "id": "p159",
+   "type": "small",
+   "name": "Bow Damage",
+   "trainer": "niruin",
+   "x": -1277,
+   "y": 1357,
+   "links": [
+    "ks_pointblank",
+    "p160"
+   ],
+   "fx": {
+    "bow_inc": 6
+   },
+   "desc": "6% increased Damage with Bows",
+   "icon": "small_bow",
+   "elem": ""
+  },
+  {
+   "id": "p160",
+   "type": "small",
+   "name": "Bow Damage",
+   "trainer": "niruin",
+   "x": -1384,
+   "y": 1401,
+   "links": [
+    "p159",
+    "bow_fork"
+   ],
+   "fx": {
+    "bow_inc": 6
+   },
+   "desc": "6% increased Damage with Bows",
+   "icon": "small_bow",
+   "elem": ""
+  },
+  {
+   "id": "p161",
+   "type": "small",
+   "name": "Health",
+   "trainer": "brina",
+   "x": 190,
+   "y": 1480,
+   "links": [
+    "p162",
+    "p166",
+    "shield_wall"
+   ],
+   "fx": {
+    "life": 12
+   },
+   "desc": "+12 to maximum Health",
+   "icon": "small_life",
+   "elem": "def"
+  },
+  {
+   "id": "p162",
+   "type": "small",
+   "name": "Armour",
+   "trainer": "brina",
+   "x": 245,
+   "y": 1385,
+   "links": [
+    "p161",
+    "p163",
+    "conflux"
+   ],
+   "fx": {
+    "armor": 20
+   },
+   "desc": "+20 to Armour Rating",
+   "icon": "small_armor",
+   "elem": "def"
+  },
+  {
+   "id": "p163",
+   "type": "small",
+   "name": "Block",
+   "trainer": "brina",
+   "x": 355,
+   "y": 1385,
+   "links": [
+    "p162",
+    "p164",
+    "m_conv_fire"
+   ],
+   "fx": {
+    "block_inc": 6
+   },
+   "desc": "6% increased Block Effectiveness",
+   "icon": "small_core",
+   "elem": ""
+  },
+  {
+   "id": "p164",
+   "type": "small",
+   "name": "Armour",
+   "trainer": "brina",
+   "x": 410,
+   "y": 1480,
+   "links": [
+    "p163",
+    "p165",
+    "shield_wall"
+   ],
+   "fx": {
+    "armor": 20
+   },
+   "desc": "+20 to Armour Rating",
+   "icon": "small_armor",
+   "elem": "def"
+  },
+  {
+   "id": "p165",
+   "type": "small",
+   "name": "Health",
+   "trainer": "brina",
+   "x": 355,
+   "y": 1575,
+   "links": [
+    "p164",
+    "p166"
+   ],
+   "fx": {
+    "life": 12
+   },
+   "desc": "+12 to maximum Health",
+   "icon": "small_life",
+   "elem": "def"
+  },
+  {
+   "id": "p166",
+   "type": "small",
+   "name": "Block",
+   "trainer": "brina",
+   "x": 245,
+   "y": 1575,
+   "links": [
+    "p165",
+    "p161"
+   ],
+   "fx": {
+    "block_inc": 6
+   },
+   "desc": "6% increased Block Effectiveness",
+   "icon": "small_core",
+   "elem": ""
+  },
+  {
+   "id": "shield_wall",
+   "type": "notable",
+   "name": "Shield Wall",
+   "trainer": "brina",
+   "x": 300,
+   "y": 1480,
+   "links": [
+    "p161",
+    "p164"
+   ],
+   "fx": {
+    "block_inc": 20,
+    "armor": 40
+   },
+   "desc": "20% increased Block Effectiveness. +40 to Armour Rating",
+   "icon": "iron_will",
+   "elem": "def"
   }
  ]
 }
