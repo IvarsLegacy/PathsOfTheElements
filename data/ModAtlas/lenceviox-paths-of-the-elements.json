@@ -1,0 +1,131 @@
+{
+ "schema_version": 1,
+ "id": "lenceviox-paths-of-the-elements",
+ "title": "Paths of the Elements",
+ "version": "1.0.2",
+ "documented_mod_version": "1.0.2",
+ "requires_plugin": "Pfade.esp",
+ "articles": [
+  {
+   "id": "overview",
+   "category": "Gameplay",
+   "subject": "Paths of the Elements",
+   "title": "Getting started",
+   "text": "Paths of the Elements gives Skyrim a class system with a big passive tree, a bit like Path of Exile, and trainers who teach it, a bit like Gothic. You fight with bows or melee weapons and turn part of your physical damage into fire, frost or shock.\n\nEvery level above 1 gives you one path point. You can't spend points on your own: you go to a trainer, talk to them (\"Teach me your path.\") and learn passives from their part of the tree. That works on running saves too, so a level 30 character arrives with 29 points to spend.\n\nWant to look before you travel? Use the lesser power \"Contemplate the Paths\". It opens your tree anywhere, just for viewing.",
+   "is_overview": true,
+   "tags": [
+    "class",
+    "tree",
+    "trainer",
+    "path points"
+   ]
+  },
+  {
+   "id": "classes",
+   "category": "Gameplay",
+   "subject": "Paths of the Elements",
+   "title": "Classes",
+   "text": "The first time you open the tree at a trainer you pick one of four classes. Your class decides where you start in the tree.\n\n- Ranger: bows, elemental arrows from any bow, quick on their feet. Starts with Faendal in Riverwood; Aela in Whiterun also teaches the Ranger area.\n- Warrior: two-handed weapons, heavy armour, elemental power attacks. Taught by Vilkas in Whiterun.\n- Duelist: one-handed weapons, precise and relentless. Taught by Athis in Whiterun.\n- Arcane Archer: bow plus all three elements, starting in the middle of the tree. Taught by Faralda in Winterhold.\n\nYou can change class later at a trainer, but it costs 5000 gold and you lose everything you learned.",
+   "group": "The basics",
+   "tags": [
+    "ranger",
+    "warrior",
+    "duelist",
+    "arcane archer"
+   ]
+  },
+  {
+   "id": "tree",
+   "category": "Gameplay",
+   "subject": "Paths of the Elements",
+   "title": "The passive tree",
+   "text": "The tree has about 190 passives. Small passives give a bit of damage, health or resistance. Notables are bigger nodes in the middle of a cluster that sum up its theme. Keystones change the rules of your build and need level 25.\n\nYou can only learn a passive that is connected to one you already have. Each one costs a path point and some gold: the farther from your class start, the more gold. Notables cost twice as much, keystones 2000 gold. Forgetting a passive refunds the point and costs half the price; outer passives have to go before the ones they hang on.\n\nIf a trainer dies, a living trainer of your class teaches their passives instead. They are marked \"dead\" in the tree.",
+   "group": "The basics",
+   "tags": [
+    "passive",
+    "notable",
+    "keystone",
+    "gold"
+   ]
+  },
+  {
+   "id": "trainers",
+   "category": "Gameplay",
+   "subject": "Paths of the Elements",
+   "title": "Trainers and where to find them",
+   "text": "Each trainer teaches their own part of the tree:\n\n- Faendal (Riverwood): Ranger start.\n- Aela the Huntress (Whiterun, Jorrvaskr): archery and the elemental arrow tips.\n- Vilkas (Whiterun, Jorrvaskr): Warrior start and two-handed rage.\n- Athis (Whiterun, Jorrvaskr): Duelist start and one-handed precision.\n- Niruin (Riften, Ragged Flagon): ambush archery, Split Arrow, Point Blank.\n- Burguk (Dushnikh Yal): heavy melee and Elemental Edge.\n- Torbjorn Shatter-Shield (Windhelm): elemental blades.\n- Sybille Stentor (Solitude, Blue Palace): fire.\n- Wuunferth the Unliving (Windhelm, Palace of the Kings): frost.\n- Calcelmo (Markarth, Understone Keep): shock.\n- Faralda (College of Winterhold): Arcane Archer, defence, and all four keystones.",
+   "group": "The basics",
+   "tags": [
+    "faendal",
+    "aela",
+    "vilkas",
+    "athis",
+    "niruin",
+    "burguk",
+    "torbjorn",
+    "sybille",
+    "wuunferth",
+    "calcelmo",
+    "faralda"
+   ]
+  },
+  {
+   "id": "elements",
+   "category": "Gameplay",
+   "subject": "Paths of the Elements",
+   "title": "Elements and ailments",
+   "text": "Conversion passives turn part of the physical damage of your bow or weapon into fire, frost or shock. Each element brings its own ailment:\n\n- Fire sets enemies Burning, damage over time.\n- Frost Chills them (they slow down) and builds up Freeze until they are frozen solid.\n- Shock makes them take more damage from everything.\n\nAilments work with ordinary spells too. While your weapon converts damage, the element gathers at your drawn bow and your arrows fly with an elemental trail. The MCM page can switch these effects off.",
+   "group": "Fighting",
+   "tags": [
+    "fire",
+    "frost",
+    "shock",
+    "burning",
+    "chill",
+    "freeze",
+    "conversion"
+   ]
+  },
+  {
+   "id": "keystones",
+   "category": "Gameplay",
+   "subject": "Paths of the Elements",
+   "title": "Keystones",
+   "text": "Keystones need level 25 and are taught by Faralda.\n\n- Point Blank: up to 30% more bow damage within 10 m, 20% less beyond 30 m.\n- Overload: after a critical hit, 40% more elemental damage from weapons and arrows for 8 seconds.\n- Elemental Equilibrium: your elemental hits make the target weaker to the other two elements and stronger against the same one for 5 seconds.\n- Avatar of Fire: half of your shock and frost damage becomes fire, but you can no longer Chill, Freeze or Shock.",
+   "group": "Fighting",
+   "tags": [
+    "point blank",
+    "overload",
+    "equilibrium",
+    "avatar of fire"
+   ]
+  },
+  {
+   "id": "controls",
+   "category": "Gameplay",
+   "subject": "Paths of the Elements",
+   "title": "Controls in the tree window",
+   "text": "- Mouse: drag to move, wheel to zoom, click to select, click again to learn.\n- Keyboard: arrow keys move, Enter learns, F forgets, C chooses or changes the class (press twice to change), Esc closes.\n- Controller: D-pad or left stick moves, A learns, X forgets, Y class (press twice to change), B closes.",
+   "group": "Using the mod",
+   "tags": [
+    "controls",
+    "keyboard",
+    "controller",
+    "mouse"
+   ]
+  },
+  {
+   "id": "tips",
+   "category": "Gameplay",
+   "subject": "Paths of the Elements",
+   "title": "Tips",
+   "text": "- Visit your class trainer early: your first few points are cheap.\n- Pick one element to start with. Its cluster and ailment grow stronger together, and the travel passives between clusters give health, stamina or magicka on the way.\n- Before you remove the mod mid-game, change class or forget your passives, then save. Otherwise the health, armour and resistances from the tree stay on your character.\n- With Polyglot installed, the tree window switches to German (or your game language) live.",
+   "group": "Using the mod",
+   "tags": [
+    "tips",
+    "uninstall",
+    "german"
+   ]
+  }
+ ]
+}

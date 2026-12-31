@@ -1,4 +1,4 @@
-"""Builds data/Polyglot/GERMAN.json, the German translation for Polyglot (SKSE\\Plugins\\Polyglot\\Pfade\\GERMAN.json).
+"""Builds SKSE/Plugins/Polyglot/Pfade/GERMAN.json (German for Polyglot) and TRANSLATION_TEMPLATE.txt next to it.
 
     python -I tools/gen_de.py      writes the file and fails if a text of the mod has no German yet
 
@@ -9,7 +9,7 @@ import json, re, subprocess, sys
 from pathlib import Path
 
 P = Path(__file__).resolve().parent.parent
-OUT = P / 'data' / 'Polyglot' / 'GERMAN.json'
+OUT = P / 'SKSE' / 'Plugins' / 'Polyglot' / 'Pfade' / 'GERMAN.json'
 sys.stdout.reconfigure(encoding='utf-8')
 
 FIX = {
@@ -186,5 +186,17 @@ for k in keys:
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(table, ensure_ascii=False, indent=1), encoding='utf-8')
 print(f'{OUT}: {len(table) - 2} of {len(keys)} texts')
+TEMPLATE_HEAD = '''# Paths of the Elements - translation template (English)
+#
+# One text per line: English, a TAB, your translation. Only change the part after the TAB.
+# Keep {0}, {1} ... exactly as they are: the mod puts numbers or names there.
+# _name is the language name shown in Polyglot, _by is your name for the credits.
+#
+# When you're done, check and convert it:
+#   python tools/check_translations.py RUSSIAN.txt --json RUSSIAN.json
+# The mod reads SKSE/Plugins/Polyglot/Pfade/<LANGUAGE>.json (same format as GERMAN.json).
+# You can also send the filled .txt or a .json; both are fine.
+'''
+(OUT.parent / 'TRANSLATION_TEMPLATE.txt').write_text(TEMPLATE_HEAD + '_name\t\n_by\t\n' + ''.join(k + '\t\n' for k in keys), encoding='utf-8', newline='\n')
 for k in missing: print('  missing:', k)
 sys.exit(1 if missing else 0)

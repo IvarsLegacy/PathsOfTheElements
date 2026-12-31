@@ -1,4 +1,4 @@
-Paths of the Elements 1.0.1 - beta for Skyrim 1.7
+Paths of the Elements 1.0.2 - beta for Skyrim 1.7
 ==================================================
 
 This is Pfade.dll built for Skyrim 1.7.x (1.7.104). Use this file ONLY if your game version is 1.7 or newer.
