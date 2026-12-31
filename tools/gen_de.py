@@ -137,7 +137,7 @@ AGAINST = {'Burning Enemies': 'brennende Gegner', 'Chilled or Frozen Enemies': '
 RULES = [
     (r'(\d+)% increased Effect of Exposure', lambda m: f'{m[1]} % stärkere Entblößung'),
     (r'(\d+)% increased Block Effectiveness', lambda m: f'{m[1]} % mehr Blockwirkung'),
-    (r'Burning, Chill and Shock last (\d+)% longer on Exposed Enemies', lambda m: f'Brand, Kälte und Schock halten an entblößten Gegnern {m[1]} % länger'),
+    (r'Burning, Chill and Shock are (\d+)% stronger on Exposed Enemies', lambda m: f'Brand, Kälte und Schock wirken an entblößten Gegnern {m[1]} % stärker'),
     (r'(\d+)% increased Damage with (.+)', lambda m: WITH.get(m[2]) and f'{m[1]} % mehr Schaden mit {WITH[m[2]]}'),
     (r'(\d+)% increased (.+ Damage)', lambda m: INC.get(m[2]) and f'{m[1]} % mehr {INC[m[2]]}'),
     (r'(\d+)% increased (Movement Speed|Stamina Regeneration|Health Regeneration)', lambda m: f'{m[1]} % {REGEN[m[2]]}'),

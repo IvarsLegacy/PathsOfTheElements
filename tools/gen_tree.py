@@ -94,7 +94,7 @@ STAT = {
     'expose_frost': ('', 'Your first Frost Hit on an Enemy Exposes it to Frost: -20% Frost Resistance for 6 seconds'),
     'expose_shock': ('', 'Your first Shock Hit on an Enemy Exposes it to Shock: -20% Shock Resistance for 6 seconds'),
     'expose_eff': ('Exposure Effect', '{}% increased Effect of Exposure'),
-    'ailment_dur_exposed': ('', 'Burning, Chill and Shock last {}% longer on Exposed Enemies'),
+    'ailment_dur_exposed': ('', 'Burning, Chill and Shock are {}% stronger on Exposed Enemies'),
     'fork_bow': ('', 'Elemental Bow Hits fork to two more Enemies within 8 m (50% of the Elemental Damage), once per Arrow'),
     'block_inc': ('Block', '{}% increased Block Effectiveness'),
 }

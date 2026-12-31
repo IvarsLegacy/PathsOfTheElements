@@ -3966,7 +3966,7 @@
    "fx": {
     "ailment_dur_exposed": 25
    },
-   "desc": "Burning, Chill and Shock last 25% longer on Exposed Enemies",
+   "desc": "Burning, Chill and Shock are 25% stronger on Exposed Enemies",
    "icon": "fire_smoulder",
    "elem": "phys"
   },

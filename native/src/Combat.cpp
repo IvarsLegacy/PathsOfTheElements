@@ -31,6 +31,7 @@ namespace PF::Combat
 			double burnUntil = 0, chillUntil = 0;
 			int    eqElem = -1;
 			double eqUntil = 0;
+			double exposedUntil[3] = { 0, 0, 0 };  // 1.1 Falion: Exposure per element
 		};
 		std::unordered_map<RE::FormID, Target> g_targets;
 		double g_overloadUntil = 0;
@@ -87,6 +88,19 @@ namespace PF::Combat
 			});
 		}
 		RE::FormID HitSpellOf(int e) { return e == 0 ? Id::HitFire : (e == 1 ? Id::HitFrost : Id::HitShock); }
+		const char* kExposeKey[3] = { "expose_fire", "expose_frost", "expose_shock" };
+		bool AnyExposed(const Target& t, double now) { return now < t.exposedUntil[0] || now < t.exposedUntil[1] || now < t.exposedUntil[2]; }
+		// Exposure: the first hit of an element marks the target for 6 s; while it lasts, that element hits 20% harder
+		// (the resistance cut, worked out on our own damage). Returns the factor for this hit (call with g_mx held).
+		float Expose(Target& t, int e, double now)
+		{
+			if (Tree::Stat(kExposeKey[e]) <= 0) return 1.0f;
+			if (now < t.exposedUntil[e]) return 1.0f + 0.2f * (1.0f + Tree::Stat("expose_eff") / 100.0f);
+			t.exposedUntil[e] = now + 6.0;
+			static int logged = 0;
+			if (logged < 10) { ++logged; spdlog::info("exposed to {}", kElemName[e]); }
+			return 1.0f;
+		}
 
 		// ------------------------------------------------------------ ailments
 		void Ailment(RE::Actor* victim, int e, float dmg, bool power)
@@ -95,13 +109,15 @@ namespace PF::Combat
 			const auto& c = Cfg();
 			if (e != 0 && Tree::Stat("ks_avatar") > 0) return;  // Feueravatar: no chill, freeze or shock
 			const double now = Now();
-			const float share = dmg / MaxHealth(victim) * (1.0f + Tree::Stat("ailment_eff") / 100.0f);  // "increased effect of ailments"
 			std::scoped_lock l(g_mx);
 			auto& t = g_targets[victim->GetFormID()];
+			// "increased effect of ailments", plus "stronger on exposed enemies" (1.1 Falion)
+			const float eff = 1.0f + (Tree::Stat("ailment_eff") + (AnyExposed(t, now) ? Tree::Stat("ailment_dur_exposed") : 0.0f)) / 100.0f;
+			const float share = dmg / MaxHealth(victim) * eff;
 			const auto h = victim->GetHandle();
 			if (e == 0) {
 				if (dmg < c.burnMin) return;
-				const float dps = dmg * c.burnShare * (1.0f + Tree::Stat("ailment_eff") / 100.0f);
+				const float dps = dmg * c.burnShare * eff;
 				const bool longer = Tree::Stat("burn_duration") > 0;
 				if (now < t.burnUntil && dps <= t.burnDps) return;  // a stronger burn replaces a weaker one, no stacks
 				t.burnDps = dps;
@@ -157,9 +173,46 @@ namespace PF::Combat
 			Ailment(best, e, amount, false);
 		}
 
+		// Forked Flight (1.1): an elemental arrow hit also strikes the two nearest other hostile actors within 8 m
+		void Fork(RE::Actor* from, const float* amount)
+		{
+			auto pc = RE::PlayerCharacter::GetSingleton();
+			auto tes = RE::TES::GetSingleton();
+			if (!from || !pc || !tes) return;
+			std::vector<std::pair<float, RE::Actor*>> around;
+			tes->ForEachReferenceInRange(from, 560.0f, [&](RE::TESObjectREFR* r) {
+				auto a = r ? r->As<RE::Actor>() : nullptr;
+				if (a && a != from && a != pc && !a->IsDead() && a->IsHostileToActor(pc)) around.emplace_back(a->GetPosition().GetDistance(from->GetPosition()), a);
+				return RE::BSContainer::ForEachResult::kContinue;
+			});
+			std::sort(around.begin(), around.end(), [](auto& x, auto& y) { return x.first < y.first; });
+			static int logged = 0;
+			if (logged < 10 && !around.empty()) { ++logged; spdlog::info("Forked Flight: {} more target(s)", std::min<std::size_t>(around.size(), 2)); }
+			for (std::size_t i = 0; i < around.size() && i < 2; ++i)
+				for (int e = 0; e < 3; ++e)
+					if (amount[e] >= 1.0f) {
+						CastOn(around[i].second->GetHandle(), HitSpellOf(e), amount[e] * 0.5f);
+						Ailment(around[i].second, e, amount[e] * 0.5f, false);
+					}
+		}
+
+		// Shield Wall (1.1 Brina): "increased block effectiveness" - a blocked hit on the player lets less through
+		void PlayerBlock(RE::Actor* victim, RE::HitData& hit)
+		{
+			if (!victim || !victim->IsPlayerRef() || !hit.flags.any(RE::HitData::Flag::kBlocked)) return;
+			const float inc = Tree::Stat("block_inc");
+			const float old = hit.percentBlocked;
+			if (inc <= 0 || old <= 0.0f || old >= 1.0f) return;
+			const float now = std::min(1.0f, old * (1.0f + inc / 100.0f));
+			hit.totalDamage *= (1.0f - now) / (1.0f - old);
+			static int logged = 0;
+			if (logged < 10) { ++logged; spdlog::info("Shield Wall: blocked {:.0f}% -> {:.0f}%", old * 100.0f, now * 100.0f); }
+		}
+
 		// ------------------------------------------------------------ the weapon hit
 		void Process(RE::Actor* victim, RE::HitData& hit)
 		{
+			PlayerBlock(victim, hit);
 			auto agg = hit.aggressor.get();
 			if (!agg || !agg->IsPlayerRef() || !victim || victim->IsDead() || hit.totalDamage <= 0.0f) return;
 			const Cat cat = CategoryOf(hit.weapon);
@@ -252,21 +305,27 @@ namespace PF::Combat
 			const float elemInc = Tree::Stat("elem_inc");
 			const char* incKey[3] = { "fire_inc", "frost_inc", "shock_inc" };
 			const bool overload = now < g_overloadUntil;
+			float dealt[3] = { 0, 0, 0 };
 			for (int e = 0; e < 3; ++e) {
 				if (elem[e] < 0.5f) continue;
 				float amount = elem[e] * (1.0f + (elemInc + Tree::Stat(incKey[e])) / 100.0f);
 				if (overload) amount *= 1.4f;
-				if (Tree::Stat("ks_equilibrium") > 0) {
+				{
 					std::scoped_lock l(g_mx);
 					auto& t = g_targets[victim->GetFormID()];
-					if (now < t.eqUntil) amount *= (t.eqElem == e) ? 0.75f : 1.25f;
-					t.eqElem = e;
-					t.eqUntil = now + 5.0;
+					amount *= Expose(t, e, now);
+					if (Tree::Stat("ks_equilibrium") > 0) {
+						if (now < t.eqUntil) amount *= (t.eqElem == e) ? 0.75f : 1.25f;
+						t.eqElem = e;
+						t.eqUntil = now + 5.0;
+					}
 				}
+				dealt[e] = amount;
 				CastOn(victim->GetHandle(), HitSpellOf(e), amount);
 				Ailment(victim, e, amount, power);
 				if ((e == 2 && Tree::Stat("chain_shock") > 0) || (cat == Cat::Bow && Tree::Stat("chain_bow") > 0)) Chain(victim, e, amount * Cfg().chainShare);
 			}
+			if (cat == Cat::Bow && Tree::Stat("fork_bow") > 0) Fork(victim, dealt);  // once per arrow: the fork hits are spells, not arrows
 		}
 
 		struct HitHook
@@ -311,6 +370,10 @@ namespace PF::Combat
 				}
 				for (int el = 0; el < 3; ++el) {
 					if (dmg[el] <= 0) continue;
+					{
+						std::scoped_lock l(g_mx);  // spells expose too (their own damage stays as the game makes it)
+						Expose(g_targets[victim->GetFormID()], el, now);
+					}
 					if (soulcore) CastOn(victim->GetHandle(), HitSpellOf(el), dmg[el] * sc / 100.0f);
 					Ailment(victim, el, dmg[el], false);
 					if (el == 2 && Tree::Stat("chain_shock") > 0) Chain(victim, el, dmg[el] * Cfg().chainShare);

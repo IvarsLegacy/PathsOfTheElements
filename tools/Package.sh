@@ -3,7 +3,7 @@
 # Run after Build.ps1 (DLL) and the EspBuilder (Pfade.esp). Never builds into the Vortex download folder.
 set -e
 P="$(cd "$(dirname "$0")/.." && pwd)"
-V=1.0.2
+V=1.1.0
 OUT="$P/build/Pfade"
 rm -rf "$OUT"; mkdir -p "$OUT/SKSE/Plugins/Pfade" "$OUT/PrismaUI/views/Pfade"
 cp "$P/build/esp/Pfade.esp" "$OUT/"
