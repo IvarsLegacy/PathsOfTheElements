@@ -2,8 +2,8 @@
  "schema_version": 1,
  "id": "lenceviox-paths-of-the-elements",
  "title": "Paths of the Elements",
- "version": "1.0.2",
- "documented_mod_version": "1.0.2",
+ "version": "1.1.0",
+ "documented_mod_version": "1.1.0",
  "requires_plugin": "Pfade.esp",
  "articles": [
   {
@@ -39,7 +39,7 @@
    "category": "Gameplay",
    "subject": "Paths of the Elements",
    "title": "The passive tree",
-   "text": "The tree has about 190 passives. Small passives give a bit of damage, health or resistance. Notables are bigger nodes in the middle of a cluster that sum up its theme. Keystones change the rules of your build and need level 25.\n\nYou can only learn a passive that is connected to one you already have. Each one costs a path point and some gold: the farther from your class start, the more gold. Notables cost twice as much, keystones 2000 gold. Forgetting a passive refunds the point and costs half the price; outer passives have to go before the ones they hang on.\n\nIf a trainer dies, a living trainer of your class teaches their passives instead. They are marked \"dead\" in the tree.",
+   "text": "The tree has about 215 passives. Small passives give a bit of damage, health or resistance. Notables are bigger nodes in the middle of a cluster that sum up its theme. Keystones change the rules of your build and need level 25.\n\nYou can only learn a passive that is connected to one you already have. Each one costs a path point and some gold: the farther from your class start, the more gold. Notables cost twice as much, keystones 2000 gold. Forgetting a passive refunds the point and costs half the price; outer passives have to go before the ones they hang on.\n\nIf a trainer dies, a living trainer of your class teaches their passives instead. They are marked \"dead\" in the tree.",
    "group": "The basics",
    "tags": [
     "passive",
@@ -53,7 +53,7 @@
    "category": "Gameplay",
    "subject": "Paths of the Elements",
    "title": "Trainers and where to find them",
-   "text": "Each trainer teaches their own part of the tree:\n\n- Faendal (Riverwood): Ranger start.\n- Aela the Huntress (Whiterun, Jorrvaskr): archery and the elemental arrow tips.\n- Vilkas (Whiterun, Jorrvaskr): Warrior start and two-handed rage.\n- Athis (Whiterun, Jorrvaskr): Duelist start and one-handed precision.\n- Niruin (Riften, Ragged Flagon): ambush archery, Split Arrow, Point Blank.\n- Burguk (Dushnikh Yal): heavy melee and Elemental Edge.\n- Torbjorn Shatter-Shield (Windhelm): elemental blades.\n- Sybille Stentor (Solitude, Blue Palace): fire.\n- Wuunferth the Unliving (Windhelm, Palace of the Kings): frost.\n- Calcelmo (Markarth, Understone Keep): shock.\n- Faralda (College of Winterhold): Arcane Archer, defence, and all four keystones.",
+   "text": "Each trainer teaches their own part of the tree:\n\n- Faendal (Riverwood): Ranger start.\n- Aela the Huntress (Whiterun, Jorrvaskr): archery and the elemental arrow tips.\n- Vilkas (Whiterun, Jorrvaskr): Warrior start and two-handed rage.\n- Athis (Whiterun, Jorrvaskr): Duelist start and one-handed precision.\n- Niruin (Riften, Ragged Flagon): ambush archery, Split Arrow, Forked Flight.\n- Burguk (Dushnikh Yal): heavy melee and Elemental Edge.\n- Torbjorn Shatter-Shield (Windhelm): elemental blades.\n- Sybille Stentor (Solitude, Blue Palace): fire.\n- Wuunferth the Unliving (Windhelm, Palace of the Kings): frost.\n- Calcelmo (Markarth, Understone Keep): shock.\n- Falion (Morthal): curses. His marks Expose enemies to an element, and his passives make ailments hit harder.\n- Brina Merilis (Dawnstar): blocking. Shield Wall lets fewer blows through your guard.\n- Faralda (College of Winterhold): Arcane Archer, defence, and all four keystones.",
    "group": "The basics",
    "tags": [
     "faendal",
@@ -66,7 +66,9 @@
     "sybille",
     "wuunferth",
     "calcelmo",
-    "faralda"
+    "faralda",
+    "falion",
+    "brina"
    ]
   },
   {
@@ -74,7 +76,7 @@
    "category": "Gameplay",
    "subject": "Paths of the Elements",
    "title": "Elements and ailments",
-   "text": "Conversion passives turn part of the physical damage of your bow or weapon into fire, frost or shock. Each element brings its own ailment:\n\n- Fire sets enemies Burning, damage over time.\n- Frost Chills them (they slow down) and builds up Freeze until they are frozen solid.\n- Shock makes them take more damage from everything.\n\nAilments work with ordinary spells too. While your weapon converts damage, the element gathers at your drawn bow and your arrows fly with an elemental trail. The MCM page can switch these effects off.",
+   "text": "Conversion passives turn part of the physical damage of your bow or weapon into fire, frost or shock. Each element brings its own ailment:\n\n- Fire sets enemies Burning, damage over time.\n- Frost Chills them (they slow down) and builds up Freeze until they are frozen solid.\n- Shock makes them take more damage from everything.\n\nFalion in Morthal teaches Exposure: your first hit of an element marks the enemy, and for 6 seconds that element hurts it more. Exposure works with spells as well, and Lingering Malice makes ailments stronger on marked enemies.\n\nNiruin's Forked Flight sends half of an elemental arrow's power on to the two nearest other enemies within 8 m.\n\nAilments work with ordinary spells too. While your weapon converts damage, the element gathers at your drawn bow and your arrows fly with an elemental trail. The MCM page can switch these effects off.",
    "group": "Fighting",
    "tags": [
     "fire",
@@ -83,7 +85,9 @@
     "burning",
     "chill",
     "freeze",
-    "conversion"
+    "conversion",
+    "exposure",
+    "forked flight"
    ]
   },
   {
@@ -91,7 +95,7 @@
    "category": "Gameplay",
    "subject": "Paths of the Elements",
    "title": "Keystones",
-   "text": "Keystones need level 25 and are taught by Faralda.\n\n- Point Blank: up to 30% more bow damage within 10 m, 20% less beyond 30 m.\n- Overload: after a critical hit, 40% more elemental damage from weapons and arrows for 8 seconds.\n- Elemental Equilibrium: your elemental hits make the target weaker to the other two elements and stronger against the same one for 5 seconds.\n- Avatar of Fire: half of your shock and frost damage becomes fire, but you can no longer Chill, Freeze or Shock.",
+   "text": "Keystones need level 25 and are taught by Faralda.\n\n- Point Blank: up to 30% more bow damage within 10 m, 20% less beyond 30 m.\n- Overload: after a critical hit, 40% more elemental damage from weapons and arrows for 8 seconds. In return, bonuses to critical damage no longer count for you.\n- Elemental Equilibrium: your elemental hits make the target weaker to the other two elements and stronger against the same one for 5 seconds.\n- Avatar of Fire: half of your shock and frost damage becomes fire, but you can no longer Chill, Freeze or Shock.",
    "group": "Fighting",
    "tags": [
     "point blank",
