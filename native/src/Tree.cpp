@@ -366,7 +366,10 @@ namespace PF::Tree
 		std::scoped_lock l(Lock());
 		Refresh();
 		auto it = g_stats.find(key);
-		if (it == g_stats.end()) return 0.0f;
+		if (it == g_stats.end()) {
+			auto t = Cfg().testStats.find(key);
+			return t == Cfg().testStats.end() ? 0.0f : t->second;
+		}
 		// flags (ks_*, chain_*) stay 0/1; numbers follow the balance scale
 		if (key.starts_with("ks_") || key.starts_with("chain_")) return it->second;
 		return it->second * Cfg().damageScale;

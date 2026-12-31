@@ -22,6 +22,11 @@ namespace PF
 		g_cfg.visuals = ini.GetBoolValue("Visuals", "Enable", g_cfg.visuals);
 		if (const std::string te = ini.GetValue("Visuals", "TestElement", ""); !te.empty()) g_cfg.forceElem = te == "fire" ? 0 : (te == "frost" ? 1 : (te == "shock" ? 2 : -1));
 		g_cfg.uiHost = ini.GetValue("UI", "Host", g_cfg.uiHost.c_str());
+		if (CSimpleIniA::TNamesDepend keys; ini.GetAllKeys("Test", keys))
+			for (auto& k : keys) {
+				g_cfg.testStats[k.pItem] = static_cast<float>(ini.GetDoubleValue("Test", k.pItem, 0.0));
+				spdlog::info("[Test] {} = {}", k.pItem, g_cfg.testStats[k.pItem]);
+			}
 		for (auto& c : g_cfg.uiHost) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
 		F("Ailments", "BurnShare", g_cfg.burnShare);
 		F("Ailments", "BurnMin", g_cfg.burnMin);

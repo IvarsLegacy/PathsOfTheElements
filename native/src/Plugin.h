@@ -52,6 +52,7 @@ namespace PF
 		bool  visuals = true;            // [Visuals] the element on bow, hand and arrow
 		int   forceElem = -1;            // [Visuals] TestElement = fire | frost | shock (tests only, not in the shipped ini): show it without a conversion
 		std::string uiHost = "auto";     // [UI] Host = auto | prisma | magelight
+		std::unordered_map<std::string, float> testStats;  // [Test] key = value (tests only, not in the shipped ini): added to the tree's stats
 		float burnShare = 0.20f;         // [Ailments] burn per second = share of the fire hit
 		float burnMin = 5.0f;
 		float chillFactor = 200.0f, chillMin = 10.0f, chillMax = 40.0f;
