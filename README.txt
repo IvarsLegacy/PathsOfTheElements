@@ -9,7 +9,8 @@ Learning from trainers
 - You get one path point per level above 1. This works on running saves too.
 - You spend the points at trainers. Each trainer teaches his own part of the tree. Talk to him: "Teach me your path."
   Faendal (Riverwood), Aela, Vilkas, Athis (Whiterun), Niruin (Riften), Torbjorn, Wuunferth (Windhelm),
-  Sybille Stentor (Solitude), Calcelmo (Markarth), Faralda (Winterhold), Burguk (Dushnikh Yal)
+  Sybille Stentor (Solitude), Calcelmo (Markarth), Faralda (Winterhold), Burguk (Dushnikh Yal),
+  Falion (Morthal), Brina Merilis (Dawnstar)
 - Learning a passive costs one path point and gold (more the farther it is from your class start). Notables cost
   twice as much, keystones 2000 gold. Forgetting costs half, changing class 5000 gold.
 - With the lesser power "Contemplate the Paths" you can look at your tree at any time.
@@ -25,13 +26,16 @@ Visuals
   "Weapon glow and arrow trails" on the MCM page (or bVisuals = 0 in Data\MCM\Config\Pfade\settings.ini) switches this off.
 
 What the tree does
-- About 190 passives: four class starts with up to six exits each, clusters with notables, four keystones.
+- About 215 passives: four class starts with up to six exits each, clusters with notables, four keystones.
 - Damage: bow, one-handed, two-handed, power attacks, sneak attacks, critical hits, the three elements.
 - Defence: health, stamina, magicka, armour, resistances, regeneration, movement speed, health and stamina on hit.
 - Conversion: part of the physical damage of bow and weapon becomes fire, frost or shock.
 - Ailments: fire sets Burning (damage over time). Frost Chills (slows) and builds up Freeze until the target is frozen.
   Shock makes the target take more damage. This works with ordinary spells too.
-- Keystones: Point Blank, Overload, Elemental Equilibrium, Avatar of Fire.
+- Exposure (Falion): your first hit of an element marks the enemy, and for 6 seconds that element hurts it more.
+- Forked Flight (Niruin): elemental arrows also strike the two nearest other enemies (half the elemental damage).
+- Shield Wall (Brina Merilis): blocking lets fewer blows through.
+- Keystones: Point Blank, Overload (no critical damage bonuses in return), Elemental Equilibrium, Avatar of Fire.
 - Marvellite Soulcore (Blades or Bows) is not needed. If installed, it unlocks a passive of its own.
 
 Requirements
@@ -46,7 +50,8 @@ Translations
   and the names of the effects and the power switch language live (F1 > Polyglot, or Automatic = your game language).
   Without Polyglot everything stays English. The trainer's spoken answer stays English.
 - Translators: SKSE\Plugins\Polyglot\Pfade\<LANGUAGE>.json, a flat object {"English text": "translation"}.
-  GERMAN.json shows every text. Keep {0}, {1} as they are.
+  An English template with every text (TRANSLATION_TEMPLATE.txt) and a check script are in the source repository.
+  Keep {0}, {1} as they are.
 
 Uninstalling
 - Health, armour, resistances etc. from the tree stay on your character if you remove the mod mid-game.
